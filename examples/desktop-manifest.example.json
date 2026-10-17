@@ -1,0 +1,12 @@
+{
+  "schema_version":1,
+  "classes_file":"configs/annotation_classes.json",
+  "records":[{
+    "dataset_source":"synthetic-example/v1","source_image_id":"synthetic-001",
+    "image":"datasets/local/synthetic-001.png","source_annotation":"datasets/local/synthetic-001.txt",
+    "original_annotation":"0 .1 .1 .8 .1 .5 .8","source_format":"segmentation",
+    "width":100,"height":100,"human_review_status":"pending_review","review_status":"pending_review",
+    "quarantined":false,"correction_required":false,
+    "instances":[{"instance_id":"synthetic-object-001","class_id":0,"polygon_points":[{"x":0.1,"y":0.1},{"x":0.8,"y":0.1},{"x":0.5,"y":0.8}],"review_status":"pending_review"}]
+  }]
+}

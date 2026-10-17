@@ -1,0 +1,201 @@
+{
+  "reviewer": "Furkan",
+  "decisions": [
+    {
+      "index": 0,
+      "source_id": "train/images/pic-149-_jpg.rf.a45f79f8033191bd09e9ef31736ca58e.jpg",
+      "record": "records/0141.json",
+      "similarity_group_id": "conservative-0047",
+      "issues": [
+        "large_polygon_line_1"
+      ],
+      "review_status": "rejected",
+      "note": "fotoyu çıkart"
+    },
+    {
+      "index": 1,
+      "source_id": "valid/images/pic-88-_jpg.rf.1cb5c1768861244cf01d2c5691bb3e08.jpg",
+      "record": "records/0777.json",
+      "similarity_group_id": "conservative-0041",
+      "issues": [
+        "perceptual_similarity_requires_review",
+        "cross_split_similarity_family_requires_review"
+      ],
+      "review_status": "reviewed",
+      "note": ""
+    },
+    {
+      "index": 2,
+      "source_id": "train/images/pic-107-_jpg.rf.3553f8919ce95633136ebe837864a734.jpg",
+      "record": "records/0028.json",
+      "similarity_group_id": "conservative-0009",
+      "issues": [
+        "perceptual_similarity_requires_review"
+      ],
+      "review_status": "reviewed",
+      "note": ""
+    },
+    {
+      "index": 3,
+      "source_id": "valid/images/pic-273-_jpg.rf.36d10c68fb23799bd0a58e48e0b995ce.jpg",
+      "record": "records/0759.json",
+      "similarity_group_id": "conservative-0275",
+      "issues": [],
+      "review_status": "reviewed",
+      "note": ""
+    },
+    {
+      "index": 4,
+      "source_id": "valid/images/pic-20-_jpg.rf.4b34591f154f226347c9ca9dfb33b2e4.jpg",
+      "record": "records/0741.json",
+      "similarity_group_id": "conservative-0257",
+      "issues": [],
+      "review_status": "reviewed",
+      "note": ""
+    },
+    {
+      "index": 5,
+      "source_id": "train/images/pic-232-_jpg.rf.848346f3e53f08683c1c17d6f1f7437e.jpg",
+      "record": "records/0343.json",
+      "similarity_group_id": "conservative-0037",
+      "issues": [
+        "perceptual_similarity_requires_review"
+      ],
+      "review_status": "reviewed",
+      "note": ""
+    },
+    {
+      "index": 6,
+      "source_id": "valid/images/pic-184-_jpg.rf.cb753b5f714073fc4a8c2de602386399.jpg",
+      "record": "records/0738.json",
+      "similarity_group_id": "conservative-0254",
+      "issues": [],
+      "review_status": "reviewed",
+      "note": ""
+    },
+    {
+      "index": 7,
+      "source_id": "valid/images/pic-262-_jpg.rf.02970860794f859699c9f743bc0fd7d1.jpg",
+      "record": "records/0753.json",
+      "similarity_group_id": "conservative-0269",
+      "issues": [],
+      "review_status": "reviewed",
+      "note": ""
+    },
+    {
+      "index": 8,
+      "source_id": "train/images/pic-302-_jpg.rf.d633fdb04731410dc8d1d1da15a1363a.jpg",
+      "record": "records/0533.json",
+      "similarity_group_id": "conservative-0130",
+      "issues": [
+        "perceptual_similarity_requires_review"
+      ],
+      "review_status": "reviewed",
+      "note": ""
+    },
+    {
+      "index": 9,
+      "source_id": "valid/images/pic-61-_jpg.rf.72ad391fcf2334c24de5ed48dda25001.jpg",
+      "record": "records/0773.json",
+      "similarity_group_id": "conservative-0289",
+      "issues": [],
+      "review_status": "reviewed",
+      "note": ""
+    },
+    {
+      "index": 10,
+      "source_id": "train/images/pic-102-_jpg.rf.df35bf045672f19a05f84a8c365dab3a.jpg",
+      "record": "records/0014.json",
+      "similarity_group_id": "conservative-0004",
+      "issues": [
+        "perceptual_similarity_requires_review"
+      ],
+      "review_status": "reviewed",
+      "note": ""
+    },
+    {
+      "index": 11,
+      "source_id": "valid/images/pic-183-_jpg.rf.277cfed19f046acc63dc9640b239f1df.jpg",
+      "record": "records/0737.json",
+      "similarity_group_id": "conservative-0253",
+      "issues": [],
+      "review_status": "reviewed",
+      "note": ""
+    },
+    {
+      "index": 12,
+      "source_id": "valid/images/pic-292-_jpg.rf.f3d0a40ac5190529f4dd4886d6f5e5d0.jpg",
+      "record": "records/0763.json",
+      "similarity_group_id": "conservative-0279",
+      "issues": [],
+      "review_status": "reviewed",
+      "note": ""
+    },
+    {
+      "index": 13,
+      "source_id": "valid/images/pic-151-_jpg.rf.45a82558c583efe9dda4ea02e294595a.jpg",
+      "record": "records/0727.json",
+      "similarity_group_id": "conservative-0243",
+      "issues": [],
+      "review_status": "reviewed",
+      "note": ""
+    },
+    {
+      "index": 14,
+      "source_id": "valid/images/pic-27-_jpg.rf.b4cd8eb26d6941eabfc17280f03bca69.jpg",
+      "record": "records/0756.json",
+      "similarity_group_id": "conservative-0272",
+      "issues": [],
+      "review_status": "reviewed",
+      "note": ""
+    },
+    {
+      "index": 15,
+      "source_id": "valid/images/pic-33-_jpg.rf.143c56d136e3245555b26b4d5108a4e1.jpg",
+      "record": "records/0766.json",
+      "similarity_group_id": "conservative-0282",
+      "issues": [],
+      "review_status": "reviewed",
+      "note": ""
+    },
+    {
+      "index": 16,
+      "source_id": "valid/images/pic-230-_jpg.rf.ffe557c4b95e23f1a4323cf7768060f2.jpg",
+      "record": "records/0749.json",
+      "similarity_group_id": "conservative-0265",
+      "issues": [],
+      "review_status": "reviewed",
+      "note": ""
+    },
+    {
+      "index": 17,
+      "source_id": "valid/images/pic-288-_jpg.rf.26f8da57a5a023907e5e061dbd0a5632.jpg",
+      "record": "records/0761.json",
+      "similarity_group_id": "conservative-0277",
+      "issues": [],
+      "review_status": "reviewed",
+      "note": ""
+    },
+    {
+      "index": 18,
+      "source_id": "valid/images/pic-50-_jpg.rf.cb41506e84f6cac629bd55e40e329834.jpg",
+      "record": "records/0770.json",
+      "similarity_group_id": "conservative-0286",
+      "issues": [],
+      "review_status": "reviewed",
+      "note": ""
+    },
+    {
+      "index": 19,
+      "source_id": "valid/images/pic-175-_jpg.rf.9fc746d4865c11f38047cf383baa30a6.jpg",
+      "record": "records/0735.json",
+      "similarity_group_id": "conservative-0251",
+      "issues": [],
+      "review_status": "reviewed",
+      "note": ""
+    }
+  ],
+  "exported_at": "2026-10-17T10:18:56.206Z",
+  "schema": "farzad-human-review-v1",
+  "automatic_publication": false
+}

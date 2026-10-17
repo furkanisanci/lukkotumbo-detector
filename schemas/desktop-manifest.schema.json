@@ -1,0 +1,25 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"LukkoTumbo desktop manifest v1",
+  "type":"object",
+  "required":["schema_version","classes_file","records"],
+  "properties":{
+    "schema_version":{"const":1},
+    "classes_file":{"const":"configs/annotation_classes.json"},
+    "records":{"type":"array","items":{
+      "type":"object","required":["dataset_source","source_image_id","image","source_annotation","original_annotation","source_format","instances"],
+      "properties":{
+        "dataset_source":{"type":"string","minLength":1},"source_image_id":{"type":"string","minLength":1},
+        "image":{"type":"string"},"source_annotation":{"type":"string"},"original_annotation":{"type":"string"},
+        "source_format":{"enum":["segmentation","detection"]},
+        "human_review_status":{"type":"string"},"review_status":{"type":"string"},
+        "quarantined":{"type":"boolean"},"correction_required":{"type":"boolean"},
+        "instances":{"type":"array","items":{"type":"object","required":["instance_id","class_id","polygon_points"],"properties":{
+          "instance_id":{"type":"string"},"class_id":{"enum":[0,1]},
+          "polygon_points":{"type":"array","items":{"type":"object","required":["x","y"],"properties":{"x":{"type":"number","minimum":0,"maximum":1},"y":{"type":"number","minimum":0,"maximum":1}}}}
+        }}}
+      }
+    }}
+  },
+  "$comment":"Runtime additionally validates safe relative paths, unique identities, polygon topology, approval gates and immutable source provenance. Empty detection polygons are prompts only."
+}

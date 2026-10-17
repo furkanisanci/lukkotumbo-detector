@@ -1,0 +1,57 @@
+[
+  {
+    "report": "M1_STATUS.md",
+    "original_sha256": "adaea5d82e7a38d131fb342431bf8094d4de1f9617eb6402b5a546f11e61ca20",
+    "sanitized_sha256": "152a4eb74023a89f628f8f45abf6b914893cd0a4cb9bbc2081d59543a4d6defb"
+  },
+  {
+    "report": "M2_PRECHECK.md",
+    "original_sha256": "4530df2750f3becc8214dd0ab6fc655d8e5893365336face0c7eaafeaeeec135",
+    "sanitized_sha256": "c3ed9b9e5a92e47183f8a8181a73d5c1eee2a81e1c4aab764737875474de0551"
+  },
+  {
+    "report": "M2_FARZAD_AUDIT.md",
+    "original_sha256": "cf50fec9bb71de9da7c872cad32e1e5488c5aae0438e4f44a8916e008540957a",
+    "sanitized_sha256": "96c27b94490cc8f687dc52bb26aa98532a17181072005fa44bded306571d5c89"
+  },
+  {
+    "report": "M2_FARZAD_REVIEW_RESULT.md",
+    "original_sha256": "4215955ac2dc4053c9eaf067fdd162b88b279dc2bb6ad77f4137c2bd1d6f3e34",
+    "sanitized_sha256": "fa9460ce3b4c9512b9dc06389cff682a4bbc8d63b5f786635e693d6a964e7df6"
+  },
+  {
+    "report": "M2_SPEED_BUMP_AUDIT.md",
+    "original_sha256": "49c526e3702bb58731c123ade14da17b7ac128198bb30ee9dfeb4fe6a8e5c5ae",
+    "sanitized_sha256": "3af17fc998dc877826b7e059a8722ff7b8bb619688a1476e72b9598730195b0b"
+  },
+  {
+    "report": "M2_SAM_PILOT.md",
+    "original_sha256": "44ff21d0214fa5d7b7fbc754b958d1cdfaf44d833fcc378af92eeeaca2e203a8",
+    "sanitized_sha256": "1b55bf2faec0eba09e6f08c30889202f72dc7cbb9ccaced9705f88fc96e32843"
+  },
+  {
+    "report": "M2_STATUS.md",
+    "original_sha256": "93181e6ddd8171f908c90bf920b6350bd680935f53c953ca6d21d6612c155b18",
+    "sanitized_sha256": "6be6c5fbf42598c39355962240c62609fadc63bda83f450fba1fab63cd21b7db"
+  },
+  {
+    "report": "ANNOTATOR_V1_GUIDE.md",
+    "original_sha256": "4c9a80150b58b8f5c9744cd724bcf940c80f1a65160e943424d85cc88df2d11d",
+    "sanitized_sha256": "080f4294e3be11aa52e77fafb3845e34ae8c2b024c9cbfb4fc7c31a891c9a587"
+  },
+  {
+    "report": "ANNOTATOR_V1_1_UI_STATUS.md",
+    "original_sha256": "80567ebfd0036264e1bd6b8a43057795c17dc1eea30c3a6fcb4f4f41ccdce59e",
+    "sanitized_sha256": "483864005bcea1eea64a8c1103ee9d69d2ce330675e1f1ca808b6468c3528569"
+  },
+  {
+    "report": "ANNOTATOR_V1_1_TESTS.md",
+    "original_sha256": "2b3d5f56caee45ed54091083c5513b4d3aa15f947535589f279df576e94cb79c",
+    "sanitized_sha256": "609be343e5d01062565f835fcbf511b2d89f26e02d975f526885d7d104388c75"
+  },
+  {
+    "report": "ANNOTATOR_V1_1_USER_GUIDE.md",
+    "original_sha256": "4c9a80150b58b8f5c9744cd724bcf940c80f1a65160e943424d85cc88df2d11d",
+    "sanitized_sha256": "080f4294e3be11aa52e77fafb3845e34ae8c2b024c9cbfb4fc7c31a891c9a587"
+  }
+]

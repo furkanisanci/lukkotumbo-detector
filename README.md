@@ -1,168 +1,63 @@
 # LukkoTumbo Detector
 
-A two-class instance segmentation pipeline for potholes and speed bumps, built around **YOLO26n-seg**. The project currently provides dataset inspection, annotation conversion, human review, validation, and image/video inference tools. A real road model has **not** been trained.
+Private two-class YOLO26n-seg research pipeline: `0:pothole`, `1:speed_bump`. Dataset import, polygon validation, human review, MobileSAM proposals, image/video inference and benchmarking are implemented. A real road model has not been trained; M2-1C geometry improvements and M3 training are not complete and are not started by setup.
 
-## Project Overview
+## Collaboration Workflow
 
-The intended low-budget system uses a forward-facing vehicle camera to identify road hazards. The current work focuses on reliable data preparation and reproducible model integration. It is a research prototype, not a validated driver assistance product.
+Both repositories require private access:
 
-## Architecture
-
-```text
-Camera → YOLO26n-seg → Temporal Processing → Risk Evaluation → Future Audio Warning
-```
-
-Image/video capture, instance segmentation inference, and frame logging are implemented. Temporal processing, risk evaluation, audio warnings, embedded deployment, and real-vehicle validation are planned. Generic pretrained COCO weights do not constitute a trained pothole/speed-bump model.
-
-## Technologies
-
-- Python 3.11, PyTorch 2.7.1 + CUDA 12.6, torchvision 0.22.1.
-- Ultralytics 8.4.158 and YOLO26n-seg for instance segmentation.
-- OpenCV for images/video; MobileSAM for box-prompt mask proposals.
-- NumPy, PyYAML, psutil and pytest. Exact package versions are in `requirements.lock.txt`.
-- PowerShell for Windows setup; Node.js is optional for static-gallery behavior checks.
-
-## Installation
-
-Run every command from an independent checkout. Do not place it inside another project's Git repository or share environments/caches with another project.
-
-For a **new Windows checkout**, use:
+- Main: https://github.com/furkanisanci/lukkotumbo-detector
+- Annotator: https://github.com/furkanisanci/lukkotumbo-annotator (pinned submodule at tools/annotator-desktop)
 
 ```powershell
+git clone --recurse-submodules https://github.com/furkanisanci/lukkotumbo-detector.git
+cd lukkotumbo-detector
+git submodule update --init --recursive
+# No LFS objects are used. If LFS is installed, git lfs pull is a no-op.
 .\.isolation\portable\create_environment.ps1
 .\.venv\Scripts\python.exe -B .isolation/portable/check_lock.py
-.\.runtime\uv\uv.exe --offline pip check --python .venv/Scripts/python.exe
+.\scripts\verify_models.ps1
+.\tools\annotator-desktop\run.ps1 -BuildOnly
+.\tools\annotator-desktop\run.ps1 -Tests
+.\tools\annotator-desktop\run.ps1 -UiTests
+.\tools\annotator-desktop\run.ps1 -Demo
 ```
 
-The installer obtains a project-local Python and creates `.venv`, `.runtime` and the required empty data/output folders. It refuses an existing environment, uses copy-based installation, and installs the reusable offline startup guard. It does not install drivers or change global Python/CUDA. A compatible NVIDIA driver is required for GPU execution; CPU operation remains available for supported tools.
+Use the portable installer only for a new environment; it refuses an existing .venv. It uses local Python 3.11, caches/temp and pinned packages (PyTorch 2.7.1 CUDA 12.6, Ultralytics 8.4.158). Install compatible drivers/.NET 10 separately; setup does not modify them. Initial package installation needs network access; inference and annotation operate offline. The current environment is preserved, not reinstalled.
 
-The current working environment was preserved during repository initialization. A second clean dependency installation was not run. See [ISOLATED_USAGE.md](ISOLATED_USAGE.md) and [portable isolation tools](.isolation/portable/README.md). `scripts/setup.ps1` is the earlier M1 installer; use the portable isolation installer for new installations.
+Datasets are **not on GitHub**. Obtain the three exact ZIPs separately from the project owner, then follow [DATASET_SETUP.md](docs/DATASET_SETUP.md). Raw/staging/processed directories, image/video files, large galleries, caches and machine-specific originals remain local and are never staged. Source URLs/licenses/checksums are in configs/dataset_sources.json. No dataset is downloaded by clone or setup.
 
-### Model assets
+Two approved base model files are normal Git blobs, all below 100 MiB, with checksums in configs/model_assets.json. **LFS storage/transfer usage: zero; no paid LFS is authorized.** The two base models are yolo26n-seg.pt and mobile_sam.pt; four historical COCO8 smoke checkpoints remain LOCAL ONLY because their pickle metadata contains machine-specific paths. Owner distribution authority was confirmed; upstream/Enterprise terms remain applicable. Optional verify_models.ps1 -DownloadMissing retrieves only the two canonical release assets with SHA256 verification; local-only smoke checkpoints are not downloaded or uploaded.
 
-Weights are deliberately excluded from Git. Obtain **`yolo26n-seg.pt`** from the official [Ultralytics YOLO26 documentation](https://docs.ultralytics.com/models/yolo26/) and **`mobile_sam.pt`** from the official [MobileSAM documentation](https://docs.ultralytics.com/models/mobile-sam/). Place them in `models/` with those exact names. Follow the upstream download links rather than loading arbitrary third-party checkpoints. Review the upstream terms separately; this repository adds no code license.
+See [COLLABORATION_GUIDE.md](docs/COLLABORATION_GUIDE.md) for feature branches, PRs, conflicts, submodule SHA updates and access. No collaborator invitation has been sent because the second username has not been supplied.
 
-Model-loading helpers require explicit local files. The offline guard prevents Python runtime downloads. Dataset/model downloads must be performed explicitly before running integration commands.
+## Dataset and annotation workflow
 
-## Dataset Sources
+Farzad v1 has 780 polygon-annotated images; SB_CW_USBv1 **v3** has 8,628 detection images; Speed Bumps Detection v7 has 2,062. Exports declare CC BY 4.0; retain source/author/version/license and transformations when transferring data. Marked/unmarked bumps both map to class 1, with subtype retained in metadata. Five-field detection boxes are prompts, not segmentation polygons.
 
-| Dataset / attribution | Version and task | Status |
-|---|---|---|
-| [Farzad — Pothole_Segmentation_YOLOv8](https://universe.roboflow.com/farzad/pothole_segmentation_yolov8/dataset/1) | v1, YOLO segmentation polygons | Imported and audited; human review pending |
-| [Final Detections — SB_CW_USBv1](https://universe.roboflow.com/final-detections/sb_cw_usbv1) | v1 original / v3 available, bounding boxes | Integration pending; verify actual export before mapping |
-| [SpeedBumps — Speed bumps detection](https://universe.roboflow.com/speedbumps/speed-bumps-detection-61eef/dataset/7) | v7, bounding boxes | Integration pending |
+The small portable JSON snapshots in review-history/ preserve 20 Farzad human decisions and two user draft revisions at migration time; they contain no images or large dataset manifest. Originals stay untouched locally. Restore requires the exact source identities and matching original annotations; the restore script defaults to dry-run and refuses conflicts. Read [DATASET_VERSIONING.md](docs/DATASET_VERSIONING.md).
 
-The sources declare **CC BY 4.0**; retain provider, URL, version, license, source class, and transformation history in local metadata. Recheck the downloaded export's license files. Dataset licenses and upstream dependency/model licenses are separate from any future repository code license. No dataset images, exports, real annotation manifests, or trained weights are distributed here.
+Farzad human state: 19 reviewed, 1 rejected, 760 pending. Technical gates remain separate: pic-149 rejected/family hold, pic-288 reviewed + needs_correction, pic-142/pic-88 split quarantine. No record is automatically approved for training. Final two-class training data is incomplete. Do not interpret augmentation families or geometric validity as independent samples or semantic correctness.
 
-The related [Farzad Kaggle notebook](https://www.kaggle.com/code/farzadnekouei/pothole-segmentation-for-road-damage-assessment) is a notebook reference, not the dataset archive.
+The C#/.NET 10/Avalonia V1.1 editor supports polygon/vertex editing, zoom/pan, focus-aware arrows, Ctrl+S, undo/redo and immutable atomic revisions. Save Draft is not approval. Source code has a single authority in the annotator repo; main tracks its SHA. Main Python owns SAM inference via the documented job-file CLI contract. No remote sync service or old four-class ONNX runtime is used.
 
-## Dataset Preparation
-
-The final target classes are fixed:
-
-```yaml
-names:
-  0: pothole
-  1: speed_bump
-```
-
-Map `Pothole` to `pothole`; map marked/unmarked bump classes to `speed_bump` after validating the actual source labels. Keep subtypes in metadata, not additional model classes. Crosswalk-only source classes do not automatically establish valid negative images.
-
-```text
-.isolation/portable/    reusable setup and runtime guard
-scripts/               inspection, conversion, masks, review, validation, inference
-configs/               two-class data and short training configuration
-tests/                 foundation, import-security and portable-guard tests
-docs/                  portable project notes
-# Local-only assets, intentionally absent from the repository:
-datasets/raw/          ZIPs and unchanged extracted source files
-datasets/staging/      audit candidates, review manifests and galleries
-datasets/processed/    explicitly human-reviewed published versions
-annotations/           proposed / reviewed / rejected records
-models/                locally obtained weights
-experiments/           generated inference and training outputs
-.runtime/              interpreter, caches and temporary files
-```
-
-Inspect and import a locally obtained Farzad ZIP into new output names:
+## Tests and development status
 
 ```powershell
-.\.venv\Scripts\python.exe -B scripts/inspect_dataset.py --root datasets/raw --output reports/inventory-new.json
-.\.venv\Scripts\python.exe -B scripts/import_farzad_m21a.py --zip datasets/raw/YOUR_FARZAD_EXPORT.zip --run-id farzad-review-new --report reports/farzad-audit-new.md
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider --basetemp .runtime/tests-UNUSED-NAME
+.\tools\annotator-desktop\run.ps1 -Tests -Integration
+.\tools\annotator-desktop\run.ps1 -UiTests -Integration
+.\tools\annotator-desktop\run.ps1 -SamBridgeTest
 ```
 
-The Farzad importer checks ZIP paths/CRC, image decoding, classes, polygon geometry, duplicates, augmentation families, and cross-split similarity. It preserves original files, normalizes only redundant polygon vertices, and creates a 20-sample static review gallery. Existing segmentation annotations are used directly; MobileSAM is not used to regenerate them.
+Python tests use synthetic fixtures, not datasets. Pure Core tests run without data (23); real-data mode adds two checks (25). UI has 28 routed-event checks in synthetic and local-data modes. SAM bridge requires local data, weights and main .venv. Programmatic UI checks are not native keyboard/mouse automation. The user reported 6/6 manual V1.1 acceptance checks; this migration reports automated checks separately.
 
-For detection boxes, `convert_annotations.py` / `convert_coco.py` create prompts and preserve provenance. `propose_masks.py` generates mask proposals from local MobileSAM weights; SAM does not assign road classes. `visualize_annotations.py` renders the resulting records. RLE/multipart cases unsupported by the converters must not be treated as a single valid contour.
+Portable milestone notes and sanitized historical reports are under docs/development-history/. Private original reports, isolation inventories and backups remain on disk. Source checks and staged payload scans run before commit; dataset prefixes/media are denied and approved weights must match exact checksums.
 
-Review every retained mask against the original image. Mark proposals as pending, rejected, or requiring correction until a human explicitly signs them. The gallery exports decisions but does not publish a dataset. `publish_reviewed.py` requires `status: approved`, `reviewer`, and `reviewed_at`; gallery decision JSON is not directly a signed publication record.
+## Scope and roadmap
 
-```powershell
-.\.venv\Scripts\python.exe -B scripts/publish_reviewed.py --records annotations/reviewed/example.json --output datasets/processed/reviewed-new
-.\.venv\Scripts\python.exe -B scripts/validate_dataset.py --root datasets/processed/reviewed-new --output reports/validation-new.json
-```
+Camera -> YOLO26n-seg -> future temporal processing -> future risk evaluation -> future warning. Current inference/benchmark tools are available; generic COCO weights are not a trained pothole/speed-bump detector. Next work is explicitly authorized M2 mask review/correction and leakage-safe data preparation, followed by separately authorized training/evaluation. Geometry validity and test success are not road accuracy or operational-safety measurements. Do not use this prototype for driving decisions.
 
-Keep video/drive, exact-duplicate and augmentation families within one split. Resolve perceptual-similarity flags with human review. Unknown grouping must be quarantined. The eventual 70/15/15 split target is subordinate to leakage prevention. Empty labels need explicit human confirmation that both target classes are absent.
+No general public repository code license is granted here; third-party terms and the owner's confirmed private collaboration permissions remain separate. See NOTICE.md and THIRD_PARTY_NOTICES.md.
 
-## Training
-
-Real pothole/speed-bump model training has not started and is not authorized by repository initialization. `scripts/train.py` requires the exact two-class mapping, a signed reviewed manifest, valid train/validation/test data and local weights. The current configuration limits training to 3 epochs, with `workers=0`, no dataset caching and AMP disabled. Longer training needs a separate decision.
-
-When a complete reviewed dataset is ready, `configs/data.yaml` must point to that dataset. The following is a future command, not a claim that data is ready:
-
-```powershell
-.\.venv\Scripts\python.exe -B scripts/train.py --data configs/data.yaml --weights models/yolo26n-seg.pt --name road-smoke-new
-```
-
-`scripts/smoke_test.py` is a separate generic COCO8 integration tool. It can download missing COCO data outside an offline guard and runs short training; it is not a unit test or a measure of road accuracy. Do not run it implicitly.
-
-For generic, explicitly labeled inference with an existing local image:
-
-```powershell
-.\.venv\Scripts\python.exe -B scripts/predict.py --weights models/yolo26n-seg.pt --source datasets/raw/local-example.jpg --output experiments/generic-demo-new --generic-demo --device cpu
-```
-
-Without `--generic-demo`, inference requires weights with the verified two-class road mapping. Image, video and OpenCV camera sources are supported; CSI/embedded hardware is not validated. `evaluate.py` and `benchmark.py` provide separate evaluation and performance tools.
-
-## Testing
-
-Choose a new temporary output name on every run:
-
-```powershell
-.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider --basetemp .runtime/tests-fresh-name
-```
-
-The 15 M1 foundation tests and the 28 Farzad import tests cover annotation validity, human-review gates, serialization, safe extraction, class mapping and similarity grouping. Portable-guard tests cover project-local writes, protected paths and the exact Windows NUL exception. See [repository policy](docs/REPOSITORY_POLICY.md) for publication checks. The detailed initialization report is generated locally under ignored `reports/`.
-
-The static-gallery JavaScript can be checked against a generated 20-card gallery:
-
-```powershell
-node scripts/test_farzad_gallery.cjs datasets/staging/YOUR_RUN/gallery/index.html
-```
-
-Historical integration verifiers require local COCO8 images, both weights and fixture video. Their output names must be unused; keep historical verification files for reference rather than replaying their output names. New data-free unit tests do not require images, weights, CUDA or network access.
-
-## Current Progress
-
-- **M1 complete:** segmentation tools, human-review gates and 15 foundation tests.
-- **M2-0 complete:** isolated Python/runtime, CUDA tensor, YOLO, MobileSAM and image/video integration verified locally.
-- **Farzad M2-1A audited:** 780 images (720 train / 60 validation), 2,047 geometrically valid polygons and no corrupt images/missing labels. These are augmented images, not 780 independent originals.
-- 300 filename-based source families were found. A visually suspicious cross-split pair and broad-mask concerns require human resolution; 17 images are in the priority review queue.
-- **Human-approved masks: 0.** The speed-bump sources are not integrated. The final two-class dataset and road model are not ready.
-
-Local historical reports remain on disk but are excluded from Git because they contain machine-specific paths and inventories. [Project status](docs/PROJECT_STATUS.md) summarizes portable results without redistributing data.
-
-## Roadmap
-
-1. Resolve Farzad review decisions, suspicious masks and cross-split related images.
-2. Integrate marked/unmarked speed-bump sources and review MobileSAM proposals.
-3. Publish a signed two-class dataset with group-safe train/validation/test splits.
-4. Train YOLO26n-seg after explicit approval, then evaluate on independent road data.
-5. Investigate temporal processing, risk estimation and audio warnings.
-6. Evaluate export, embedded performance and real-vehicle behavior before deployment.
-
-## Safety Limitations
-
-No road accuracy, operational safety, real-time embedded performance or real-vehicle reliability claim is made. Geometric polygon validity does not establish semantic annotation quality. Dataset leakage and source bias can invalidate metrics. This prototype must not be relied on for driving decisions.
-
-No repository license is included at this stage. Third-party data, packages and weights retain their respective terms.
+Local-only checkpoints: four historical COCO8 smoke .pt files remain intact in the original workspace. Only yolo26n-seg.pt and mobile_sam.pt are distributed; configs/model_assets.json records held files and checksums.

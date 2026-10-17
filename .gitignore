@@ -59,3 +59,14 @@ reports/
 .isolation/*
 !.isolation/portable/
 !.isolation/portable/**
+
+# Original legacy archive remains local; current source is a private submodule.
+references/
+**/bin/
+**/obj/
+
+# Explicit model allowlist; each file is below normal Git's 100 MiB limit.
+!models/
+models/*
+!models/yolo26n-seg.pt
+!models/mobile_sam.pt

@@ -1,33 +1,11 @@
-# Project status
+# Project status — 2026-10-17
 
-As of 2026-10-17, the project is a dataset and model-integration foundation, not a
-trained road-hazard system.
+M1 foundation and M2-0 runtime integration passed. Farzad v1: 780 images, 2,047 valid source polygons; 19 reviewed / 1 rejected / 760 pending human decisions. Two speed-bump detection exports were audited (SB v3 8,628, Speed Bumps v7 2,062), with review-only SAM pilot proposals. The desktop manifest contains 11,470 records locally. Technical correction/split holds remain separate; no training approval is inferred from test results.
 
-| Milestone | Observed result |
-|---|---|
-| M1 foundation | Annotation tools, signed review gate, inference and 15 unit tests |
-| M2-0 runtime | Local CUDA tensor, YOLO26n-seg, MobileSAM and image/video checks passed |
-| Farzad v1 import | 780 images: 720 training and 60 validation; no test split |
-| Source labels | 2,047 geometrically valid polygons mapped to `0: pothole` |
-| Basic file checks | No missing labels, corrupt decoded images or exact pixel duplicates |
-| Augmentation | 240 filename families have 3 variants; 60 have 1 image |
-| Review | All 780 images pending; 17 priority-review images; human approved: 0 |
-| Leakage | One cross-split visual-similarity candidate, affecting 4 family images |
-| Other classes | Speed-bump sources not integrated; final two-class data incomplete |
-| Road training | Not started |
+Annotator V1/V1.1 supports polygon editing, atomic draft revisions, reliable Ctrl+S, focus-aware navigation and human gates. The owner reported 6/6 manual acceptance. Source is now maintained in the private annotator repository; main pins its submodule SHA. Data-free tests use generated synthetic imagery. Real MobileSAM inference uses main Python through an explicit workspace contract.
 
-The filename families are inferred provenance, not independently verified original
-image identities. Conservative similarity grouping yielded 295 connected groups;
-that is not a verified unique-photo count. Some broad masks require semantic
-correction despite valid polygon geometry. The original 20-sample gallery was
-superseded locally by a second gallery that avoids known similarity-family repeats.
+Datasets are manually transferred, never uploaded. Small portable review/revision snapshots and two approved base model files are tracked; original data/reports/records and backups remain intact locally. Models are normal Git, not LFS. Details: DATASET_SETUP.md, COLLABORATION_GUIDE.md, DATASET_VERSIONING.md and REPOSITORY_POLICY.md.
 
-Source archives, unchanged extracted originals, staging candidates, review records,
-galleries and historical reports remain local. Git excludes them to avoid publishing
-data and machine-specific inventories. Re-running the importer uses a new run ID
-and report filename; it does not overwrite previous review artifacts.
+M2-1C geometry improvements, final combined segmentation data, road-model training (M3), temporal tracking, risk/audio and deployment are incomplete. No work in those stages is automatically started by migration. Sanitized milestone reports are in development-history/; their historical counters should not be mistaken for current migration validation.
 
-Review decisions must be checked and converted to explicitly signed M1 records
-before publication. A gallery decision does not automatically approve an entire
-source family or dataset. Missing targets, driving groups, source bias and leakage
-still need human resolution before a combined pilot can be trained.
+Local-only checkpoints: four historical COCO8 smoke .pt files remain intact in the original workspace. Only yolo26n-seg.pt and mobile_sam.pt are distributed; configs/model_assets.json records held files and checksums.

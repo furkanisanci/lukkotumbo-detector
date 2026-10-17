@@ -14,7 +14,7 @@ from import_farzad_m21a import extract, parse_polygon, preflight, safe_member, s
     '../escape.txt', 'a/../../escape.txt', '/absolute.txt', 'C:/escape.txt',
     'C:relative.txt', '//host/share/file', 'a\\..\\escape.txt',
     'a/file:stream', 'a/NUL.txt', 'a/nul', 'a/file.', 'a/file ',
-    'a//file', 'a/./file', 'a/CON', 'a/COM1.txt',
+    'a//file', 'a/./file', 'a/CON', 'a/COM1.txt', 'a/hidden\x00suffix',
 ])
 def test_reject_unsafe_member(name):
     with pytest.raises(ValueError):

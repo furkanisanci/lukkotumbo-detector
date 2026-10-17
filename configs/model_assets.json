@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "normal_git_not_lfs": true,
+  "distribution_authorized_by_project_owner": true,
+  "assets": [
+    {
+      "path": "models/yolo26n-seg.pt",
+      "bytes": 6719965,
+      "sha256": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f",
+      "download_url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n-seg.pt",
+      "provenance": "official upstream release"
+    },
+    {
+      "path": "models/mobile_sam.pt",
+      "bytes": 40728226,
+      "sha256": "6dbb90523a35330fedd7f1d3dfc66f995213d81b29a5ca8108dbcdd4e37d6c2f",
+      "download_url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/mobile_sam.pt",
+      "provenance": "official upstream release"
+    }
+  ],
+  "local_only_checkpoints": [
+    {
+      "path": "experiments/official-coco8-smoke/run/weights/best.pt",
+      "bytes": 6670685,
+      "sha256": "6982c7aa52a9dcaee786f0065c6e6c2c713a0074ba2d9bfa8875ee2aa09d5dab",
+      "download_url": null,
+      "provenance": "preserved local COCO8 smoke checkpoint; not a road model",
+      "exclusion_reason": "Historical smoke checkpoint contains machine-specific pickle metadata; original preserved locally, never publish payload"
+    },
+    {
+      "path": "experiments/official-coco8-smoke/run/weights/last.pt",
+      "bytes": 6670685,
+      "sha256": "31f79cce8b0d7c32889c272b515b24cff4010ee46fd45ea8ce58b774f6485362",
+      "download_url": null,
+      "provenance": "preserved local COCO8 smoke checkpoint; not a road model",
+      "exclusion_reason": "Historical smoke checkpoint contains machine-specific pickle metadata; original preserved locally, never publish payload"
+    },
+    {
+      "path": "experiments/official-coco8-smoke-v2/run/weights/best.pt",
+      "bytes": 6670685,
+      "sha256": "63d5bb1f898c28d82988829399ff3b363deb45108bc2ae63654ae5c4a24a301b",
+      "download_url": null,
+      "provenance": "preserved local COCO8 smoke checkpoint; not a road model",
+      "exclusion_reason": "Historical smoke checkpoint contains machine-specific pickle metadata; original preserved locally, never publish payload"
+    },
+    {
+      "path": "experiments/official-coco8-smoke-v2/run/weights/last.pt",
+      "bytes": 6670685,
+      "sha256": "0e24eadec38b8d8dcdebee47328ae1f13334c0b62d8847a6e55b715dffa0a5cf",
+      "download_url": null,
+      "provenance": "preserved local COCO8 smoke checkpoint; not a road model",
+      "exclusion_reason": "Historical smoke checkpoint contains machine-specific pickle metadata; original preserved locally, never publish payload"
+    }
+  ]
+}

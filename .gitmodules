@@ -1,0 +1,3 @@
+[submodule "tools/annotator-desktop"]
+	path = tools/annotator-desktop
+	url = https://github.com/furkanisanci/lukkotumbo-annotator.git

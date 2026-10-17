@@ -28,6 +28,8 @@ def digest(path):
 
 def safe_member(info):
     name = info.filename
+    if '\x00' in info.orig_filename or info.orig_filename != name:
+        raise ValueError('NUL-truncated/ambiguous ZIP name')
     win = PureWindowsPath(name)
     parts = PurePosixPath(name).parts
     if (not name or '\\' in name or '\x00' in name or name.startswith('/')

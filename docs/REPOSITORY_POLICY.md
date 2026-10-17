@@ -1,45 +1,13 @@
-# Repository publication policy
+# Repository publication policy — revised migration
 
-This repository contains source code, tests, reusable configuration and portable
-documentation. No repository code license has been selected. Dataset, model and
-dependency licenses remain separate and must be checked at their sources.
+Source, tests, portable configuration/docs, anonymized examples/schemas and small portable review/revision JSON may be published to the two PRIVATE project repositories. Annotator source has one authority in its repo and is referenced by a main submodule. Distribution authority was explicitly confirmed by the owner; credentials/contracts remain private.
 
-## Included
+Datasets and their archives/images/videos, raw/staging/processed exports, large galleries, local environments/cache/build output, original machine-specific reports, isolation inventories and backups are never staged. Originals stay on disk. Small review snapshots live only under review-history/ and are checksum-indexed, not hidden inside dataset folders.
 
-- All project Python, PowerShell and JavaScript source tools under `scripts/`.
-- Foundation, Farzad import and portable runtime-guard tests under `tests/`.
-- `configs/`, dependency lists, pytest configuration and project documentation.
-- Reusable privacy-safe guard, dependency check and setup tools under
-  `.isolation/portable/`.
+Two exact checksum-approved base model paths are normal Git blobs below 100 MiB. LFS is not used and its spending authorization is zero. No wildcard weight upload is allowed. Pre-push checks inspect actual staged blobs: path allowlist, exact weight checksum, size limits, token/private-key/credential/path scan, submodule SHA/remote/private visibility, and diff --cached --check. Binary models are hash-validated without unpickling.
 
-## Local only
+Historical reports shared under docs/development-history are sanitized copies. Original hashes and derivative hashes are recorded in configs/development_report_sources.json. They describe historical milestones, not current clean-clone proof. New integration tests must use explicit local data/model/output paths; no automatic checkpoint resume, training or publication occurs.
 
-Environments, caches, datasets, real annotation manifests, galleries, model
-weights, checkpoints, experiments, logs and historical reports are ignored.
-Original migration scripts, file-hash inventories, absolute-path policies and
-pre-edit backups remain local under `.isolation/`. Their portable replacements
-do not copy any files or runtime dependencies from another project.
+Use feature branches and PRs; no force push/history rewrite. Annotation conflicts preserve both versions for explicit human resolution; never silently overwrite a record. See COLLABORATION_GUIDE.md and DATASET_SETUP.md.
 
-The exact source-files allowlist is reviewed before staging. Staged blobs are
-checked for large/binary payloads, archive/weight/image files, credentials,
-personal machine paths and unexpected filenames. No force push is used.
-
-The detailed initialization report is written to ignored
-`reports/GITHUB_INITIALIZATION.md` after publication so it can include the final
-commit hash without a self-referential second commit. Its absence from a fresh
-clone is intentional. Check the repository history for the published commit.
-
-## Validation scope
-
-Run the full pytest suite with a new project-local temporary directory before a
-commit. Run static-gallery checks when the local review artifacts are available.
-PowerShell scripts are parsed before publication. Startup-guard policy tests do
-not replace an OS sandbox or a second clean-install trial. The initialization
-task does not run training, reinstall Python/CUDA, download datasets, approve
-masks, or modify any sibling repository.
-
-Initialization validation on 2026-10-17: **52 pytest tests passed** (15 M1, 28
-Farzad, 6 portable-guard and 3 repository-audit tests). Five simulated-DOM gallery
-behavior checks passed, both setup PowerShell files parsed, and all 45 locked
-package versions/dependencies matched. These are engineering checks, not road
-accuracy or vehicle-safety measurements.
+Local-only checkpoints: four historical COCO8 smoke .pt files remain intact in the original workspace. Only yolo26n-seg.pt and mobile_sam.pt are distributed; configs/model_assets.json records held files and checksums.

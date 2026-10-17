@@ -1,0 +1,11 @@
+* text=auto
+*.py text eol=lf
+*.cs text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.ps1 text eol=crlf
+# Approved model files are below 100 MiB. Normal Git, zero LFS payload/billing.
+*.pt -text -diff -merge
+# Preserve exact portable review bytes and provenance hashes.
+review-history/** -text

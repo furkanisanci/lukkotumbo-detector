@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "datasets_uploaded": false,
+  "sources": [
+    {
+      "id": "farzad/pothole_segmentation_yolov8/v1",
+      "version": 1,
+      "images": 780,
+      "license": "CC BY 4.0",
+      "url": "https://universe.roboflow.com/farzad/pothole_segmentation_yolov8/dataset/1",
+      "observed_filename": "Farzadpotholedataset.zip",
+      "bytes": 62132662,
+      "sha256": "5f637c1bba3787629b836ce5f49d177104de2cfa96a67dc869cab7c1f140faf1"
+    },
+    {
+      "id": "final-detections/sb_cw_usbv1/v3",
+      "version": 3,
+      "images": 8628,
+      "license": "CC BY 4.0",
+      "url": "https://universe.roboflow.com/final-detections/sb_cw_usbv1/dataset/3",
+      "observed_filename": "SB_CW_USBv1.v3i.yolo26.zip",
+      "bytes": 394860059,
+      "sha256": "6f716114686b96a14b2d947475a97ba7f4a4aa88f5b9add705532e057d5b7123"
+    },
+    {
+      "id": "speedbumps/speed-bumps-detection-61eef/v7",
+      "version": 7,
+      "images": 2062,
+      "license": "CC BY 4.0",
+      "url": "https://universe.roboflow.com/speedbumps/speed-bumps-detection-61eef/dataset/7",
+      "observed_filename": "Speed bumps detection.v7i.yolo26.zip",
+      "bytes": 92871423,
+      "sha256": "a755043ebae8300013a3cc5572b2cc4064a485279d3be315af620aaf073e9b8f"
+    }
+  ]
+}

@@ -20,5 +20,9 @@ do not disable it. No cross-project symlinks/junctions/hardlinks or shared cache
 
 The original migration records and local backups remain private. Use README.md,
 ISOLATED_USAGE.md and .isolation/portable/ for current reusable setup instructions.
-Never commit local manifests, historical snapshots, absolute user paths, datasets,
-model weights, runtime files or credentials. Stage an explicit reviewed allowlist.
+Never commit datasets, large local manifests, historical snapshots, absolute user
+paths, runtime files or credentials. Small portable review records belong under
+review-history/. Model weights require an explicit checksum-reviewed allowlist
+and confirmed distribution rights; no paid LFS usage is authorized. Annotator
+source has one authority: its private repository, referenced here as a submodule.
+Stage an explicit reviewed allowlist.

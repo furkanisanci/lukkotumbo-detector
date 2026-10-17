@@ -11,6 +11,7 @@ def test_source_allowlist_excludes_private_outputs_and_traversal():
         assert not allowed(name)
     assert allowed('.isolation/portable/sitecustomize.py')
     assert allowed('scripts/train.py')
+    assert allowed('configs/annotation_classes.json')
 
 
 def test_scanner_detects_synthetic_credential_without_logging_value():

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "includes_images": false,
+  "revisions_are_drafts_not_approval": true,
+  "restore_requires_matching_dataset": true,
+  "entries": [
+    {
+      "source": "annotations/desktop-review/3fcf45f1d4d17e17066fd0fad770b3ac523d519ba4b385f3d965cd3358348e3a/v00000001.json",
+      "source_sha256": "b1c357fe08d5fded9c0f1b06080b65f633141241bbace0157e69e1725592aa5d",
+      "portable_file": "revisions/3fcf45f1d4d17e17066fd0fad770b3ac523d519ba4b385f3d965cd3358348e3a/v00000001.json",
+      "portable_sha256": "37aa2d13025cfd10c4b3d6cb10853473b9b2f1da98085bfb17dd439601d2277e"
+    },
+    {
+      "source": "annotations/desktop-review/b13c5edafad567cb411b7ea293677db8dfef8d70ecbaa7333c8acceed17f93cf/v00000001.json",
+      "source_sha256": "76271c446362f76231f2ddbf34a700181b0f98434d836b857814ef17b37564cd",
+      "portable_file": "revisions/b13c5edafad567cb411b7ea293677db8dfef8d70ecbaa7333c8acceed17f93cf/v00000001.json",
+      "portable_sha256": "5cf95a8a53f659f40180493ef41a6ead7cf33c543bb40f8cccaf1313e376faf5"
+    },
+    {
+      "source": "datasets/staging/farzad-m21a-20261016/reviews/farzad-review-1792232336207.json",
+      "source_sha256": "60fc5090c36db1e30243c3ae8f006202cdbb82c0a3c542452d76df478e338719",
+      "portable_file": "farzad-review.json",
+      "portable_sha256": "60fc5090c36db1e30243c3ae8f006202cdbb82c0a3c542452d76df478e338719"
+    }
+  ]
+}
