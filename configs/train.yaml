@@ -1,0 +1,9 @@
+imgsz: 640
+epochs: 3
+batch: 4
+seed: 42
+workers: 0
+pretrained: true
+patience: 20
+cache: false
+amp: false

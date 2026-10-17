@@ -1,0 +1,24 @@
+# LukkoTumbo project boundary
+
+All commands must use this independent checkout's root as workdir. Resolve the
+root from this file; never run Git or project commands in a parent/sibling repo.
+
+Sibling repositories and historical M1 copies outside this checkout are protected. Do not
+write, move, delete, build, test, run strategies, change processes, or perform Git
+mutations there. Never use that historical M1 as a Python/runtime/data dependency.
+
+Preserve existing files. Use new output names and exclusive creation. Preserve
+PROJECT_ISOLATION_PLAN.md and copied historical reports/experiment metadata. Do not
+use historical args.yaml/data.resolved.yaml/checkpoint metadata for automatic resume.
+Pass explicit local data/model/output paths. Dataset downloads, long training,
+deletion and Git mutations require authorization in the current task. Repository
+initialization does not authorize training or publishing dataset/model files.
+
+Use the project-local `.venv`, interpreter, cache, temp and Ultralytics settings.
+The new environment's sitecustomize.py sets these boundaries before model imports;
+do not disable it. No cross-project symlinks/junctions/hardlinks or shared cache.
+
+The original migration records and local backups remain private. Use README.md,
+ISOLATED_USAGE.md and .isolation/portable/ for current reusable setup instructions.
+Never commit local manifests, historical snapshots, absolute user paths, datasets,
+model weights, runtime files or credentials. Stage an explicit reviewed allowlist.
