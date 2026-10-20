@@ -69,18 +69,18 @@ def run_job(request,output):
     write_json(prompts,{'image':str(image),'source':'annotator-local-job','source_id':data['source_image_id'],
         'group_id':data['source_image_id'],'split':'unassigned','status':'proposed','negative':False,
         'instances':[{'class_id':cid,'box':box}]})
-    import propose_masks
-    old=sys.argv;started=time.perf_counter()
-    try:
-        sys.argv=['propose_masks.py','--prompts',str(prompts),'--weights',str(weights),'--device',data.get('device','0'),'--output',str(result)]
-        propose_masks.main()
-    finally:sys.argv=old
-    proposal=json.loads(result.read_text(encoding='utf-8'))['instances'][0]
-    points,cleanup_flags,requires_correction=normalize_proposal(proposal['polygon'],frame.shape[1],frame.shape[0])
+    from ultralytics import SAM
+    from sam_raster_job_v2 import infer
+    started=time.perf_counter()
+    points,metrics,raw,legacy=infer(SAM(str(weights)),image,box,request.parent,data.get('device','0'))
+    write_json(result,{'conversion_version':metrics['version'],'instances':[{'polygon':legacy,'review_flags':['human_review_required']}]})
+    requires_correction=metrics['requires_correction']
     write_json(output,{'job_id':data['job_id'],'image':name,'source_image_id':data['source_image_id'],
         'class_id':cid,'box':box,'polygon_points':[{'x':x,'y':y} for x,y in points],
         'review_status':'pending_review','is_proposal':True,'requires_correction':requires_correction,
-        'review_flags':proposal['review_flags']+cleanup_flags,
+        'review_flags':['human_review_required']+metrics['reasons'],
+        'geometry_metrics':metrics,'raw_mask':(request.parent/'raw-mask.png').relative_to(ROOT).as_posix(),
+        'raw_overlay':(request.parent/'raw-overlay.png').relative_to(ROOT).as_posix(),
         'elapsed_seconds':time.perf_counter()-started,'training_approval':False})
     return output
 

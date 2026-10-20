@@ -39,7 +39,15 @@ The small portable JSON snapshots in review-history/ preserve 20 Farzad human de
 
 Farzad human state: 19 reviewed, 1 rejected, 760 pending. Technical gates remain separate: pic-149 rejected/family hold, pic-288 reviewed + needs_correction, pic-142/pic-88 split quarantine. No record is automatically approved for training. Final two-class training data is incomplete. Do not interpret augmentation families or geometric validity as independent samples or semantic correctness.
 
-The C#/.NET 10/Avalonia V1.1 editor supports polygon/vertex editing, zoom/pan, focus-aware arrows, Ctrl+S, undo/redo and immutable atomic revisions. Save Draft is not approval. Source code has a single authority in the annotator repo; main tracks its SHA. Main Python owns SAM inference via the documented job-file CLI contract. No remote sync service or old four-class ONNX runtime is used.
+The C#/.NET 10/Avalonia V1.2 editor adds persistent source-identity resume, review queues/progress, revision conflicts and checksum-bound working YOLO TXT alongside immutable JSON drafts. Polygon editing, focus-aware arrows, Ctrl+S, undo/redo and zoom/pan remain. Save Draft is not approval. The annotator submodule is the sole source authority; its commit pointer is unchanged during local development. Main Python owns SAM inference and final publishing. Read the submodule [storage](tools/annotator-desktop/docs/ANNOTATOR_V1_2_STORAGE.md) and [resume/manual acceptance](tools/annotator-desktop/docs/ANNOTATOR_V1_2_RESUME.md) guides. Sessions stay private under ignored annotations/.local-session.
+
+With the locally prepared M2-1C V1.2 handoff:
+
+```powershell
+.\tools\annotator-desktop\run.ps1 -Manifest datasets/staging/sam-m21c-review-v12-20261020/desktop-manifest.json
+```
+
+Original SAM evidence is unchanged: 3 geometry-valid proposals and 7 correction cases await semantic human review. Cases 06/07 retain a possible shared-scene warning. Native V1.2 acceptance is NOT VERIFIED until the user tests save/restart/manual annotation.
 
 ## Tests and development status
 
@@ -47,10 +55,11 @@ The C#/.NET 10/Avalonia V1.1 editor supports polygon/vertex editing, zoom/pan, f
 .\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider --basetemp .runtime/tests-UNUSED-NAME
 .\tools\annotator-desktop\run.ps1 -Tests -Integration
 .\tools\annotator-desktop\run.ps1 -UiTests -Integration
+.\tools\annotator-desktop\run.ps1 -V12Tests
 .\tools\annotator-desktop\run.ps1 -SamBridgeTest
 ```
 
-Python tests use synthetic fixtures, not datasets. Pure Core tests run without data (23); real-data mode adds two checks (25). UI has 28 routed-event checks in synthetic and local-data modes. SAM bridge requires local data, weights and main .venv. Programmatic UI checks are not native keyboard/mouse automation. The user reported 6/6 manual V1.1 acceptance checks; this migration reports automated checks separately.
+Python tests use synthetic fixtures, not datasets. Pure Core tests have 47 checks; integrated mode adds two (49). Existing V1.1 UI has 28 routed-event checks; V1.2 fixtures add 30. Real pilot checks use -SamPilotTests and its local -Manifest. SAM bridge needs local data, weights and main .venv. Programmatic checks are not native OS input automation. Previous 6/6 manual V1.1 acceptance is separate from the pending V1.2 user acceptance.
 
 Portable milestone notes and sanitized historical reports are under docs/development-history/. Private original reports, isolation inventories and backups remain on disk. Source checks and staged payload scans run before commit; dataset prefixes/media are denied and approved weights must match exact checksums.
 
