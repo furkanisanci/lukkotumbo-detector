@@ -1,4 +1,13 @@
-# Project status — 2026-10-17
+# Project status
+
+The current Annotator release is **V1.5.1**. See the [verification summary](GITHUB_SYNC_V1_5_1.md)
+and [project handoff](CODEX_PROJECT_HANDOFF.md) for the current toolchain,
+automatic draft workflow and known gaps. Ten frozen SAM pilot cases remain
+under semantic review. The next milestone is a representative 100–200 image
+M2-2A pilot, human annotation review and a validated two-class dataset. A custom
+road model remains untrained.
+
+## Historical checkpoint, 2026-10-17
 
 M1 foundation and M2-0 runtime integration passed. Farzad v1: 780 images, 2,047 valid source polygons; 19 reviewed / 1 rejected / 760 pending human decisions. Two speed-bump detection exports were audited (SB v3 8,628, Speed Bumps v7 2,062), with review-only SAM pilot proposals. The desktop manifest contains 11,470 records locally. Technical correction/split holds remain separate; no training approval is inferred from test results.
 

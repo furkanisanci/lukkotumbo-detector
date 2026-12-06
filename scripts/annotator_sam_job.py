@@ -59,7 +59,7 @@ def run_job(request,output):
     name=str(data['image']).replace('\\','/')
     if Path(name).is_absolute() or ':' in name or any(p in ('','..','.') for p in name.split('/')):raise ValueError('Unsafe image path')
     image=local_path(ROOT/name)
-    if not any(image.is_relative_to(ROOT/p) for p in ('datasets/raw','datasets/staging')):raise ValueError('Image must be in local raw/staging data')
+    if not any(image.is_relative_to(ROOT/p) for p in ('datasets/raw','datasets/staging','datasets/imports')):raise ValueError('Image must be in local raw/staging/imported data')
     frame=cv2.imread(str(image))
     if frame is None:raise ValueError('Unreadable image')
     cid,box=validate_request(data,frame.shape)

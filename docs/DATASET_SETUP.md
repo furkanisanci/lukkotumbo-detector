@@ -12,7 +12,16 @@ All paths are relative to this independent main checkout; Windows usernames are 
 
 Each export metadata declares CC BY 4.0. Preserve its original README/YAML, provider/version/source URLs, license link and transformation notices in manual transfers. These rights do not replace package/model terms. The current actual filenames are documented, not assumed by the verifier: ZIPs are identified by SHA256.
 
-## New computer
+## Local manual annotation
+
+For a standalone labeling seat, follow the [team annotation guide](TEAM_ANNOTATION_GUIDE.md).
+The portable Windows app or a source build can open a privately supplied folder
+or ZIP in an independent workspace without preparing the full Detector dataset.
+Farzad includes polygons. Both speed-bump sets include bounding boxes. Use the
+registered source archive or an owner-assigned subset with its own checksum and
+assignment manifest. Use an individual workspace and a private handback.
+
+## Detector integration on a new computer
 
 Clone with submodules, install the portable main environment and verify models as in README. Create local folders and put the manually obtained ZIPs into datasets/raw (never stage them):
 
