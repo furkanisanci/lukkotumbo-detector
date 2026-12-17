@@ -1,5 +1,9 @@
 # LukkoTumbo Detector
 
+**CMSE 473 final demo, 18–21 December 2026.** See the
+[milestones, current status and next task](docs/FINAL_DEMO_PLAN.md)
+on `develop/final-demo`. The sections below describe the research baseline.
+
 Private two-class YOLO26n-seg research pipeline: `0:pothole`, `1:speed_bump`. Dataset import, polygon validation, human review, MobileSAM proposals, image/video inference and benchmarking are implemented. A real road model has not been trained; M2-1C geometry improvements and M3 training are not complete and are not started by setup.
 
 ## Collaboration Workflow

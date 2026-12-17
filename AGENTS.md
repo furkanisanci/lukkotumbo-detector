@@ -1,5 +1,9 @@
 # LukkoTumbo project boundary
 
+For the CMSE 473 final demo, start with the
+[current plan and handoff](docs/FINAL_DEMO_PLAN.md) on `develop/final-demo`.
+It records the next task, evidence and fallback decisions for this branch.
+
 All commands must use this independent checkout's root as workdir. Resolve the
 root from this file; never run Git or project commands in a parent/sibling repo.
 

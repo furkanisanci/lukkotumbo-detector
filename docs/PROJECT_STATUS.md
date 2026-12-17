@@ -1,5 +1,10 @@
 # Project status
 
+For the CMSE 473 delivery on `develop/final-demo`, use the
+[final demo plan](FINAL_DEMO_PLAN.md) for current status and next steps.
+
+## Detector baseline on 6 December 2026
+
 The current Annotator release is **V1.5.1**. See the [verification summary](GITHUB_SYNC_V1_5_1.md)
 and [project handoff](CODEX_PROJECT_HANDOFF.md) for the current toolchain,
 automatic draft workflow and known gaps. Ten frozen SAM pilot cases remain

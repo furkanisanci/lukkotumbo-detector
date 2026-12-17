@@ -1,5 +1,9 @@
 # Codex project handoff
 
+**Working on the December final demo?** Read the
+[active plan](FINAL_DEMO_PLAN.md) first. It tracks work on `develop/final-demo`.
+The V1.5.1 and M2-2A notes below describe the starting point on `main`.
+
 LukkoTumbo Detector prepares two-class road instance segmentation for a future
 driver warning system. Targets are `0 pothole` and `1 speed_bump`. Detector
 owns Python/PyTorch/Ultralytics YOLO26n-seg, dataset validation, MobileSAM bridge
@@ -55,7 +59,7 @@ under `datasets/working/labeled-output/`. The immutable import copies and
 registered manifests use `datasets/imports/`. Keep draft, human review,
 geometry validation, source-family quarantine and training approval independent.
 
-## Continue development
+## Research roadmap at the V1.5.1 handoff
 
 See [verification summary](GITHUB_SYNC_V1_5_1.md) for current evidence and the
 ignored original V1.5.1 status report in `reports/ANNOTATOR_V1_5_1_STATUS.md` for
@@ -65,7 +69,7 @@ road images and teammate machines remains pending. Relevant scripts include
 `scripts/sam_geometry_v2.py`, `scripts/validate_desktop_manifest.py`,
 `scripts/validate_dataset.py`, and the Annotator `run.ps1` and `publish.ps1`.
 
-Next is **M2-2A — Representative MobileSAM Batch Pilot, Human Annotation Review
+The proposed next research step was **M2-2A — Representative MobileSAM Batch Pilot, Human Annotation Review
 and First Two-Class YOLO Training Dataset Preparation**. Plan a controlled
 100–200 image speed-bump pilot, measure valid and invalid contours, assign
 human corrections by source family, and validate a small approved two-class
