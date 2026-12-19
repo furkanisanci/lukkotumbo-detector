@@ -11,6 +11,14 @@ annotations/
 models/
 experiments/
 *.zip
+!/releases/annotator/Annotator-1.5.3-KayitDuzeltmesi.zip
+# Preparation scripts expect a separate, private data workspace.
+/scripts/pretraining/*
+!/scripts/pretraining/Araclar/
+/scripts/pretraining/Araclar/*
+!/scripts/pretraining/Araclar/*.py
+!/scripts/pretraining/Araclar/*.js
+!/scripts/pretraining/Araclar/*.sablon
 *.7z
 *.tar
 *.gz

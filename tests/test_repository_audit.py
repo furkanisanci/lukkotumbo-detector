@@ -2,7 +2,17 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from audit_git_index import allowed, inspect
+from audit_git_index import ANNOTATOR_ARCHIVE, allowed, inspect
+
+
+def test_annotator_distribution_is_exact_and_data_remains_excluded():
+    assert allowed(ANNOTATOR_ARCHIVE)
+    assert not allowed(ANNOTATOR_ARCHIVE.replace('1.5.3', '1.5.4'))
+    assert not allowed('releases/annotator/dataset.zip')
+    assert not allowed('scripts/pretraining/Araclar/private.js')
+    assert allowed('scripts/pretraining/Araclar/son6.sablon')
+    assert inspect(ANNOTATOR_ARCHIVE, b'wrong file')[0]['rule'] == 'annotator_checksum_or_size_mismatch'
+    assert inspect(ANNOTATOR_ARCHIVE, (Path(__file__).resolve().parents[1] / ANNOTATOR_ARCHIVE).read_bytes()) == []
 
 
 def test_source_allowlist_excludes_private_outputs_and_traversal():

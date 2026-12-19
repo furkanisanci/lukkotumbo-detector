@@ -1,14 +1,26 @@
 # LukkoTumbo Detector
 
-**CMSE 473 final demo, 18–21 December 2026.** See the
-[milestones, current status and next task](docs/FINAL_DEMO_PLAN.md)
-on `develop/final-demo`. The sections below describe the research baseline.
+## Annotator 1.5.3 · Windows x64 · Ctrl+S v2
 
-Private two-class YOLO26n-seg research pipeline: `0:pothole`, `1:speed_bump`. Dataset import, polygon validation, human review, MobileSAM proposals, image/video inference and benchmarking are implemented. A real road model has not been trained; M2-1C geometry improvements and M3 training are not complete and are not started by setup.
+**[ZIP'i indir](https://raw.githubusercontent.com/furkanisanci/lukkotumbo-detector/refs/heads/handoff/annotator-153-pretraining/releases/annotator/Annotator-1.5.3-KayitDuzeltmesi.zip)** · [Kurulum ve kullanım](docs/ANNOTATOR_1_5_3.md) · [Eğitim öncesi teslim](docs/EGITIM_ONCESI.md)
+
+ZIP'i yeni bir klasöre çıkarıp `app/LukkoTumboAnnotator.exe` dosyasını
+aç. Önce mevcut çalışma alanını yedekle. Eski sürümün üzerine yazma.
+Elle etiketleme için alt modülü derlemek gerekmez.
+
+**CMSE 473 final demo, 18–21 December 2026.** See the
+[milestones and handoff](docs/FINAL_DEMO_PLAN.md). The portable editor
+is a separate build from the v1.5.1 source pin. Training data and the
+ASUS transfer package remain private. Sections below cover the research baseline.
+
+The YOLO26n-seg pipeline uses `0:pothole` and `1:speed_bump`. The reviewed
+Veri_v7 release has 2,227 training, 478 validation and 476 held-out test
+images. This branch covers preparation through validation of the handoff.
+Training runs and model quality measurements are tracked separately.
 
 ## Collaboration Workflow
 
-Both repositories require private access:
+The project has two repositories. Keep all working data out of both.
 
 - Main: https://github.com/furkanisanci/lukkotumbo-detector
 - Annotator: https://github.com/furkanisanci/lukkotumbo-annotator (pinned submodule at tools/annotator-desktop)
@@ -41,9 +53,15 @@ Farzad v1 has 780 polygon-annotated images; SB_CW_USBv1 **v3** has 8,628 detecti
 
 The small portable JSON snapshots in review-history/ preserve 20 Farzad human decisions and two user draft revisions at migration time; they contain no images or large dataset manifest. Originals stay untouched locally. Restore requires the exact source identities and matching original annotations; the restore script defaults to dry-run and refuses conflicts. Read [DATASET_VERSIONING.md](docs/DATASET_VERSIONING.md).
 
-Farzad human state: 19 reviewed, 1 rejected, 760 pending. Technical gates remain separate: pic-149 rejected/family hold, pic-288 reviewed + needs_correction, pic-142/pic-88 split quarantine. No record is automatically approved for training. Final two-class training data is incomplete. Do not interpret augmentation families or geometric validity as independent samples or semantic correctness.
+The earlier Farzad snapshot recorded 19 reviewed, 1 rejected and 760 pending
+images at migration time. See the [December release](docs/EGITIM_ONCESI.md)
+for the decisions used in the combined dataset.
 
-The C#/.NET 10/Avalonia V1.5.1 editor supports standalone folder/ZIP import, polygon and vertex edits, eight resize handles, automatic draft save on navigation and normal closure, and session recovery. Its JSON revisions are authoritative. Complete working exports preserve image and label checksums and require separate human review and training approval. The Annotator submodule is the source authority. See the [portable release](tools/annotator-desktop/docs/PORTABLE_RELEASE.md), [team annotation and handback](docs/TEAM_ANNOTATION_GUIDE.md), and [Codex project handoff](docs/CODEX_PROJECT_HANDOFF.md).
+The C#/.NET 10/Avalonia source submodule stays pinned to v1.5.1.
+Use the [portable 1.5.3 save fix](docs/ANNOTATOR_1_5_3.md) for the
+December workflow. Preserve JSON revisions and verify source classes
+before saving. See [team handback](docs/TEAM_ANNOTATION_GUIDE.md)
+and [historical project handoff](docs/CODEX_PROJECT_HANDOFF.md).
 
 With the locally prepared M2-1C V1.2 handoff:
 

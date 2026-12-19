@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LukkoTumbo · D1 kalite sonuçları ve düzeltmeler</title>
+<style>
+:root{color-scheme:light;--ink:#112f3a;--teal:#00675e;--muted:#49626f;--line:#ccdbde;--paper:#edf3f5;font:15px/1.45 'Segoe UI',system-ui,sans-serif;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}[hidden]{display:none!important}button,input,textarea,select{font:inherit;color:inherit}button,select,textarea{border:1px solid var(--line);border-radius:8px;font-size:14px;background:white;min-height:35px;padding:6px 10px}button,select{font-weight:600;max-width:100%}
+button,select,summary,input[type=checkbox],label{cursor:pointer}button:disabled{opacity:.46;cursor:default}button:enabled:hover,select:hover{border-color:var(--teal);box-shadow:0 0 0 2px #00958127}:focus-visible{outline:3px solid #ee9d3e;outline-offset:2px}
+input[type=checkbox]{accent-color:var(--teal);height:16px;width:16px;margin:0}label{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:550}
+header{background:#102e3a;color:white}main,.wrap{width:min(1510px,95%);margin:auto}.row,.flow,.wrap,figcaption{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row,.wrap,figcaption{justify-content:space-between}.wrap{padding:10px 0}.brand{font-size:21px;letter-spacing:-.7px;font-weight:750}.crumb{border-left:1px solid #729099;padding-left:13px;margin-left:6px;font-size:14px;color:#c1ddde}
+header button,dialog button{background:#193e4c;color:white;border:1px solid #557681}#save{background:#a2f1d7;color:#0b3736;border-color:#a2f1d7}#count{color:#d5eff0;font-size:14px;margin-right:8px}
+main{padding:13px 0 36px}h1{font-size:clamp(19px,2vw,24px);letter-spacing:-.6px;line-height:1.3;overflow-wrap:anywhere}h2{font-size:17px;line-height:1.3}small,.muted,.meta,footer{font-size:13px;color:var(--muted)}.primary,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+#summary{gap:16px}#summary strong{font-size:17px}#reviewSummary{background:#fff;border:1px solid var(--line);padding:10px 14px;border-radius:10px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:650;color:#1b5958;font-size:14px}details p{margin:7px 0;max-width:104ch}#reviewSummary details{margin-top:4px}
+a{color:#00675e;text-underline-offset:3px}.tableWrap{overflow:auto;margin-top:10px}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:14px}th,td{padding:8px;border-bottom:1px solid #dbe5e7}th{background:#173c49;color:white}th:first-child,td:first-child{text-align:left}tfoot{font-weight:700}
+#caseHead{margin:9px 0}#caseList{gap:5px;margin-bottom:10px}#caseList button{min-width:43px;padding:4px 9px;font-size:13px;min-height:32px}#caseList button.active{outline:2px solid #194452;outline-offset:1px}
+#caseList button[data-s=proposal]{background:#dcf5e9;color:#005945}#caseList button[data-s=original]{background:#dcebfc;color:#174269}#caseList button[data-s=exclude]{background:#ffe3ea;color:#8a1f3d}#caseList button[data-s=hold]{background:#fff0d7;color:#925315}
+#work{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,26vw,378px);gap:13px;align-items:start}
+#deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(100%,max(720px,calc(200dvh - 733px)));margin:auto}
+figure,aside,.paper{background:white;border:1px solid #d5e0e2;border-radius:12px;overflow:hidden}
+figcaption{padding:8px 11px;font-size:14px;font-weight:650}figcaption strong{overflow-wrap:anywhere}.meta{padding:7px 10px;overflow-wrap:anywhere}
+.tag{font-size:12px;display:inline-block;font-weight:650;padding:3px 7px;border-radius:5px;background:#eaf1f3;color:#3c5664}
+.keep{color:#075c42;background:#def4eb}.fix{color:#824311;background:#fff0ce}.pot{color:#8c224d;background:#fee6f3}.bump{color:#074d75;background:#d8f0fe}
+.photo{position:relative;display:block;width:100%;padding:0;min-height:0;border:0;border-radius:0;background:#132d36;cursor:zoom-in;aspect-ratio:1;overflow:hidden}
+.photo:focus-visible{outline-offset:-4px}.picture{position:relative;display:block;aspect-ratio:1;width:100%}.picture img,.picture svg{position:absolute;inset:0;display:block;width:100%;height:auto}.picture svg{pointer-events:none}
+.photo .expand{position:absolute;bottom:9px;right:9px;color:white;background:#102e3ac9;padding:1px 7px;border:1px solid #ffffff99;border-radius:6px;font-size:16px}
+.paper{padding:9px 11px;margin-top:9px}.paper select,.paper button{font-size:13px;padding:5px 9px;min-height:32px}
+#peer{max-width:min(380px,100%)}#leftChoice{min-width:0;flex:1 1 260px}#leftChoice select{min-width:0}#modes{margin-top:9px}
+aside{padding:13px}aside h2{margin-bottom:7px}aside p{font-size:14px;margin:8px 0}#userNote{color:#63502a;font-size:13px}#tip{background:#eef6f6;padding:9px 11px;border-left:3px solid #08786b;border-radius:0 6px 6px 0}#actions{display:grid;gap:7px;grid-template-columns:repeat(2,1fr);margin:9px 0}#actions button{padding:8px 7px;font-size:13px}#apply{grid-column:1/-1}#exclude[aria-pressed=true]{background:#a12c47}#hold[aria-pressed=true]{background:#925315}
+#note{width:100%;resize:vertical;min-height:49px;font-size:13px;display:block;margin:7px 0}
+#status{font-size:13px;color:#05665e;font-weight:600;min-height:20px}#status.warn{color:#993d1c}
+#clear,#undo{font-size:13px;text-decoration:underline;background:none;border:0;min-height:23px;padding:2px 0}
+footer{margin-top:14px}footer p{max-width:110ch}footer details{padding:8px 0;border-top:1px solid var(--line)}
+dialog{background:var(--ink);padding:11px;border:none;border-radius:12px;color:white;max-width:98vw;max-height:98dvh;overflow:auto}dialog::backdrop{background:#061a25e8}
+#viewport{margin:9px auto 0;overflow:auto;width:min(93vw,calc(94dvh - 85px));aspect-ratio:1;overscroll-behavior:contain;background:#112735}#viewport .picture{cursor:zoom-in}#viewport.big .picture{width:200%;cursor:zoom-out}
+dialog .row{max-width:94vw}dialog strong{font-size:14px;overflow-wrap:anywhere}#zoom button{font-size:13px;padding:6px 9px}
+@media(min-width:1001px) and (max-height:850px){.wrap{padding:7px 0}main{padding-top:9px}#reviewSummary{padding:7px 12px;margin-bottom:8px}#caseHead{margin:7px 0}#caseList{margin-bottom:8px}#work{gap:11px}aside{padding:12px}#actions button{padding:7px 5px}figcaption,.meta{padding:6px 8px}h1{font-size:21px}.paper{padding:8px 10px}}
+@media(max-width:1000px){#work{grid-template-columns:1fr}#deck{width:100%}.crumb{display:none}.meta,figcaption{padding:6px}#work{gap:9px}aside{padding:12px}.flow,.row{gap:6px}#count{margin-right:0}}
+@media(max-width:720px){.wrap,main{width:96%}.brand{font-size:17px}#count{font-size:12px}#topActions,#nav{width:100%;justify-content:space-between}button,select{padding:6px 8px;font-size:13px}.meta,figcaption{font-size:12px;gap:4px}#deck{gap:6px}.tag{font-size:11px}.photo .expand{font-size:12px;padding:1px 4px;right:4px;bottom:4px}#summary{gap:4px 10px;font-size:13px}#summary strong{font-size:15px}#reviewSummary{padding:8px 10px}#caseList button{min-width:33px;padding:5px}#caseList{gap:4px}h2{font-size:16px}.wrap{padding:7px 0}main{padding-top:10px}.paper{padding:8px}#peer{min-width:0;width:100%}#caseList span{display:none}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="flow"><span class="brand">LukkoTumbo</span><span class="crumb">D1 / Kalite sonuçları</span></div>
+<div class="flow" id="topActions"><span id="count"></span><button id="open">Kararları aç</button><input id="upload" type="file" accept=".json,application/json" hidden><button id="save">Kararları indir ↓</button></div></div></header>
+<main>
+<section id="reviewSummary">
+<div class="row"><div class="flow" id="summary"><strong>67 karar doğrulandı</strong><span>56 koru</span><span>6 düzelt</span><span>4 emin değilim</span><span>1 hariç</span></div><strong>3.182 aday görüntü</strong></div>
+<details><summary>İlk tur sonuçlarını ve dağılımı gör</summary>
+<div class="tableWrap"><table><thead><tr><th>Bölüm</th><th>Önceki</th><th>Koru</th><th>Düzelt</th><th>Belirsiz</th><th>Hariç</th><th>İncelenmedi</th><th>Yeni aday</th></tr></thead>
+<tbody><tr><td>Eğitim</td><td>2.228</td><td>34</td><td>6</td><td>2</td><td>0</td><td>2.186</td><td>2.228</td></tr>
+<tr><td>Doğrulama</td><td>478</td><td>15</td><td>0</td><td>0</td><td>0</td><td>463</td><td>478</td></tr>
+<tr><td>Test</td><td>477</td><td>7</td><td>0</td><td>2</td><td>1</td><td>467</td><td>476</td></tr></tbody>
+<tfoot><tr><td>Toplam</td><td>3.183</td><td>56</td><td>6</td><td>4</td><td>1</td><td>3.116</td><td>3.182</td></tr></tfoot></table></div>
+<p>Yalnızca 16. kayıttaki <strong>image-31-_jpeg_jpg · f392cf</strong> taslağın dışında. Aynı adı taşıyan diğer üç görüntü korundu. Hiçbir fotoğraf taşınmadı ve bölüm atamaları değişmedi.</p>
+<p>10 açık kaydın 8’i eğitimde, 2’si testte. Onları da geçici olarak ayırırsak 3.172 aday kalır. İncelenmeyen 3.116 kayda otomatik onay verilmedi. Bunların 917’sinde kaynak düzeltme işareti var. Tüm 12 özel kayda ve iki sınıfı içeren 22 görüntüye “Koru” dedin.</p>
+<div class="flow"><a href="karar_ozeti.csv">67 karar</a><a href="bekleyen_10.csv">10 açık kayıt</a><a href="aday_taslagi.csv">Görüntü listesi</a><a href="bolum_ozeti.csv">Bölüm özeti</a><a href="kararlar.json">İlk karar dosyası</a></div></details>
+</section>
+<div class="row" id="caseHead"><div><h1 id="title">Düzeltme incelemesi</h1><p class="muted" id="caption">Yükleniyor…</p></div>
+<div id="nav" class="flow"><button id="prev">← Önceki</button><strong id="index" aria-live="polite"></strong><button id="next" class="primary">Sonraki →</button></div></div>
+<nav id="caseList" class="flow" aria-label="Önceki listedeki kayıt numaraları"></nav>
+<section id="work"><div>
+<div id="deck">
+<figure><figcaption><strong id="lt">Mevcut etiket</strong><span id="leftTag" class="tag"></span></figcaption><button id="left" class="photo" aria-label="Soldaki görüntüyü büyüt"></button><div id="leftFoot" class="meta"></div></figure>
+<figure><figcaption><strong id="rt">Önerilen etiket</strong><span class="tag keep" id="rightTag"></span></figcaption><button id="right" class="photo" aria-label="Sağdaki görüntüyü büyüt"></button><div id="rightFoot" class="meta"></div></figure>
+</div>
+<div class="paper"><div class="row"><label id="leftChoice">Sol görünüm<select id="peer"></select></label><div class="flow"><label><input type="checkbox" id="mask" checked>Çizimler</label><label><input type="checkbox" id="numbers">Numaralar</label></div></div><div class="flow" id="modes"></div></div></div>
+<aside><h2 id="question"></h2><p id="userNote"></p><p id="why"></p><p id="tip"></p>
+<div class="row"><strong>Seçimin</strong><span class="tag" id="choice"></span></div>
+<div id="actions"><button id="apply" data-choice="proposal">Öneriyi seç</button><button id="original" data-choice="original">Mevcut etiketi koru</button><button id="exclude" data-choice="exclude">Hariç tut</button><button id="hold" data-choice="hold">Beklet</button><button id="skip">Sıradaki boş</button></div>
+<textarea id="note" maxlength="800" rows="2" aria-label="Not" placeholder="İsteğe bağlı not veya düzeltme tarifi"></textarea>
+<div class="row"><button id="clear">Seçimi kaldır</button><button id="undo">Geri al</button></div>
+<div id="status" role="status"></div>
+</aside></section>
+<footer>
+<p>Numaralar ilk kalite listesindeki sırayı gösterir. Seçim yalnızca başlıktaki görüntüye aittir. Sol taraftaki referanslar karşılaştırma içindir. <strong>Kararları indir</strong> seçeneği yeni bir JSON dosyası oluşturur. Kaynak etiketleri değiştirmez.</p>
+<details><summary>Öneriler nasıl hazırlandı?</summary>
+<p>Pembe çukur, turkuaz kasis anlamına gelir. “Öneriyi seç” sağda gösterilen çizimlerin tamamını seçer. “Mevcut etiketi koru” ilk görüntünün özgün etiketini seçer. “Beklet” inceleme gerektiren bir kaydı ayırır. Yakın çekimleri ayrı ayrı değerlendir.</p>
+<p>22, 35, 48, 49 ve 64 için aynı sahnenin diğer sürümlerini de karşılaştırarak çizim önerileri hazırladım. 33. kayıtta koyu görüntüdeki sınır yaklaşık. 50, 58 ve 59 için mevcut çizimlerin alt kümelerini kullandım. 18. kayıtta yeni sınır için yeterli görsel ayrıntı yok. Bu öneriler insan kararı verilene kadar taslak olarak kalır.</p>
+<p>Bir görüntüye tıklayarak aç. Yakınlaştırmak için tekrar tıkla. Esc ile kapat. Oklarla kayıtlar arasında gezinebilirsin. Tarayıcı izin verirse ilerleme cihazda tutulur. Kapatmadan önce JSON dosyasını indir. Bu ekran yalnızca bu ikinci tura ait JSON dosyalarını açar.</p></details>
+</footer>
+</main>
+<dialog id="zoom"><div class="row"><strong id="zoomTitle"></strong><div class="flow"><button id="zoomMask">Çizimler</button><button id="zoomSize">2× büyüt</button><button id="close">Kapat ×</button></div></div><div id="viewport"></div></dialog>
+<script type="application/json" id="data">%%DATA%%</script>
+%%IMAGES%%
+<script>
+%%JS%%
+</script></body></html>

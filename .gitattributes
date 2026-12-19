@@ -9,3 +9,6 @@
 *.pt -text -diff -merge
 # Preserve exact portable review bytes and provenance hashes.
 review-history/** -text
+releases/annotator/Annotator-1.5.3-KayitDuzeltmesi.zip binary
+scripts/pretraining/Araclar/*.js text eol=lf
+scripts/pretraining/Araclar/*.sablon text eol=lf

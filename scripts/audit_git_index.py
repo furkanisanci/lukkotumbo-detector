@@ -13,6 +13,23 @@ WEIGHTS = {
     'models/mobile_sam.pt': '6dbb90523a35330fedd7f1d3dfc66f995213d81b29a5ca8108dbcdd4e37d6c2f',
 }
 
+ANNOTATOR_ARCHIVE = 'releases/annotator/Annotator-1.5.3-KayitDuzeltmesi.zip'
+ANNOTATOR_SHA256 = '35eac2bd6e07e55a109b85e7b35e511912aa23a1232c5217c0711aec222d3e6b'
+REVIEW_TEMPLATES = {
+    'scripts/pretraining/Araclar/kalite_karar.js',
+    'scripts/pretraining/Araclar/kalite_karar.sablon',
+    'scripts/pretraining/Araclar/kalite_sonuc.js',
+    'scripts/pretraining/Araclar/kalite_sonuc.sablon',
+    'scripts/pretraining/Araclar/negatif_sahne.sablon',
+    'scripts/pretraining/Araclar/ornek50.sablon',
+    'scripts/pretraining/Araclar/pozitif_sahne.js',
+    'scripts/pretraining/Araclar/pozitif_sahne.sablon',
+    'scripts/pretraining/Araclar/pozitif_sonuc.sablon',
+    'scripts/pretraining/Araclar/sahne_raporu.sablon',
+    'scripts/pretraining/Araclar/son6.js',
+    'scripts/pretraining/Araclar/son6.sablon',
+}
+
 
 def allowed(name):
     path = Path(name)
@@ -22,7 +39,7 @@ def allowed(name):
                      'requirements.txt', 'requirements.lock.txt', 'pytest.ini'}
             or (path.parts[0] in {'scripts', 'tests'} and path.suffix in {'.py', '.ps1', '.cjs'})
             or (path.parts[0] in {'configs','schemas','examples','review-history'} and path.suffix in {'.yaml','.json'})
-            or name in WEIGHTS
+            or name in WEIGHTS or name in REVIEW_TEMPLATES or name == ANNOTATOR_ARCHIVE
             or (path.parts[0] == 'docs' and path.suffix == '.md')
             or (path.parts[:2] == ('.isolation', 'portable') and path.suffix in {'.py', '.ps1', '.md'}))
 
@@ -43,6 +60,12 @@ def inspect(name, data):
     findings = []
     if not allowed(name):
         findings.append({'path': name, 'rule': 'not_in_source_allowlist'})
+    if name == ANNOTATOR_ARCHIVE:
+        import hashlib
+        # Only the reviewed, data-free Windows release can occupy this path.
+        if len(data) != 47947349 or hashlib.sha256(data).hexdigest() != ANNOTATOR_SHA256:
+            findings.append({'path': name, 'rule': 'annotator_checksum_or_size_mismatch'})
+        return findings
     if name in WEIGHTS:
         import hashlib
         if len(data)>=100*1024**2 or hashlib.sha256(data).hexdigest()!=WEIGHTS[name]:

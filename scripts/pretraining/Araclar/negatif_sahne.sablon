@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LukkoTumbo · Negatif görüntülerde sahne kontrolü</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--text:#102e39;--muted:#526773;--line:#cbd9dc;--green:#00675e;--paper:#eef4f5;font:15px/1.45 'Segoe UI',system-ui,sans-serif;background:var(--paper);color:var(--text)}
+body,h1,h2,p,figure{margin:0}button,input,select{font:inherit;color:inherit}button,select{border:1px solid var(--line);border-radius:8px;cursor:pointer;background:white;font-size:14px;font-weight:600;min-height:37px;padding:7px 12px}
+button:disabled{opacity:.45;cursor:default}button:enabled:hover,select:hover{border-color:#008b79;box-shadow:0 0 0 2px #00958120}
+:focus-visible{outline:3px solid #ee9d3e;outline-offset:2px}
+header{background:#102e3a;color:white}
+main,.wrap{width:min(1520px,94%);margin:auto}.row,.tools,.wrap,figcaption,.choices{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.row,.wrap,figcaption{justify-content:space-between}.wrap{padding:13px 0}
+.logo{font-size:21px;font-weight:750;letter-spacing:-.7px}.crumb{color:#abd2cf;font-size:14px;border-left:1px solid #55727e;padding-left:13px;margin-left:4px}
+header button,dialog button{background:#183c49;color:#fff;border-color:#587581}
+#save{background:#a2f1d7;color:#0c3836;border-color:#a2f1d7}#count{color:#ccede6;font-variant-numeric:tabular-nums;margin-right:8px;font-size:14px}
+main{padding:17px 0 35px}h1{font-size:clamp(20px,2vw,26px);letter-spacing:-.65px;line-height:1.28}
+h2{font-size:17px;letter-spacing:-.25px}.muted,small,footer,summary{font-size:13px;color:var(--muted)}
+#title{margin-bottom:3px}#index{min-width:57px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.primary,button[aria-pressed=true]{background:var(--green);color:white;border-color:transparent}
+#steps{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:5px;margin:6px 0 9px}
+#steps button{min-height:22px;border:none;padding:0;position:relative;background:transparent;box-shadow:none}
+#steps button:before{content:'';position:absolute;inset:8px 0;background:#c4d2d7;border-radius:4px}
+#steps button[data-choice=same]:before{background:#007c68}
+#steps button[data-choice=different]:before{background:#c16915}
+#steps button[data-choice=unsure]:before{background:#7d70ad}
+#steps button[aria-current=true]:before,#steps button:hover:before{outline:2px solid #163f4b;outline-offset:1px;inset:6px 0}
+#bar{gap:7px;padding:0 0 10px}#bar button{font-size:13px;min-height:33px;padding:6px 10px}
+#deck{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:12px;max-width:var(--width,100%);margin:auto}
+.card{background:white;border:1px solid #d5e0e2;border-radius:12px;overflow:hidden}
+figcaption{padding:8px 12px;font-size:14px;font-weight:650}figcaption b{font-size:13px;color:#516b76;font-weight:600}
+.photo{position:relative;display:block;width:100%;padding:0;min-height:0;border:0;border-radius:0;background:#162d35;cursor:zoom-in;aspect-ratio:1}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:1}.photo:focus-visible{outline-offset:-4px}
+.photo span{position:absolute;bottom:9px;right:9px;background:#102e3acc;color:white;border:1px solid #ffffff50;border-radius:6px;padding:1px 7px;font-size:17px}
+.tag{font-size:12px;font-weight:650;border-radius:5px;display:inline-flex;padding:3px 7px;align-items:center}
+.train{background:#def4eb;color:#085946}.test{background:#e2e8fc;color:#314f98}
+.flag{background:#fff0ce;color:#8f4b0d}.subline{padding:8px 11px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+#deck.all{grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr))}
+#deck.all figure{max-width:400px}#deck.all .subline{padding:6px 9px}
+label{cursor:pointer}input[type=checkbox]{accent-color:var(--green);width:16px;height:16px;vertical-align:-3px;margin:0 5px 0 0}
+#helper{margin:9px 0;color:#3e5b68;font-size:14px}
+#review{padding:14px 17px;margin-top:12px}
+button[data-answer=different][aria-pressed=true]{background:#984611}button[data-answer=unsure][aria-pressed=true]{background:#574788}
+#note{margin:11px 0 8px;width:100%;font-size:14px;border:1px solid var(--line);border-radius:7px;background:#f9fbfc;padding:9px 11px}
+.plain{font-size:13px;min-height:28px;padding:4px;border:0;color:#3e5e6b;text-decoration:underline;background:transparent}
+#message{font-size:13px;color:#00665d}#boundaries{font-size:13px;color:#94410d;font-weight:600}footer{margin-top:13px}footer p{margin:5px 0}summary{cursor:pointer;font-weight:600}
+dialog{background:#0d222b;color:white;border:0;border-radius:12px;padding:13px;width:min(96vw,1080px);max-width:98vw;max-height:98dvh}
+dialog::backdrop{background:#08191eee}#big{height:calc(94dvh - 105px);max-width:100%;object-fit:contain;display:block;margin:10px auto;cursor:zoom-out}
+#zoomMeta{color:#c3dfdd}.zoomBottom{font-size:14px}
+@media(min-width:1500px){#deck:not(.all){max-width:min(var(--width),calc((100vh - 406px)*var(--cols)))}}
+@media(max-width:940px){#deck:not(.all){grid-template-columns:repeat(2,minmax(0,1fr))}#deck{gap:8px}.wrap,main{width:95%}#steps{row-gap:0}#review{padding:12px}.choices{gap:5px}#count{display:none}#big{height:calc(90dvh - 155px)}}
+@media(max-width:570px){:root{font-size:14px}button,select{padding:7px 9px;font-size:13px}select{max-width:100%}#deck.all{grid-template-columns:repeat(2,minmax(0,1fr))}figcaption,.subline{font-size:12px;padding:6px;gap:3px}figcaption b,.tag{font-size:11px}.row{gap:8px}.choices button{font-size:12px}#steps{gap:3px}#steps button{min-height:24px}#big{height:calc(88dvh - 190px)}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="tools"><span class="logo">LukkoTumbo</span><span class="crumb">D1 / Sahne inceleme</span></div>
+<div class="tools"><span id="count"></span><button id="open">Kararları aç</button><input id="upload" type="file" accept=".json,application/json" hidden><button id="save">Kararları indir ↓</button></div></div></header>
+<main>
+<div class="row"><div><h1 id="title"></h1><p class="muted" id="subtitle"></p></div>
+<div class="tools"><select id="queue" aria-label="İnceleme listesi"></select><button id="prev">← Önceki</button><span id="index" aria-live="polite"></span><button class="primary" id="next">Sonraki →</button></div></div>
+<nav id="steps" aria-label="Grup seç"></nav>
+<div class="tools" id="bar"></div>
+<section id="deck" aria-label="Karşılaştırma kareleri"></section>
+<p id="helper"></p>
+<section class="card" id="review">
+<div class="row"><div><h2 id="question"></h2><p class="muted" id="guide"></p></div>
+<div class="choices"><button data-answer="same">1 · Aynı sahne</button><button data-answer="different">2 · Farklı sahneler</button><button data-answer="unsure">3 · Emin değilim</button><button class="plain" id="clear">Kararı kaldır</button></div></div>
+<div id="boundaries"></div>
+<input id="note" type="text" maxlength="800" aria-label="Grup notu" placeholder="İsteğe bağlı not · Örneğin 0281’den sonra farklı kavşak görünüyor">
+<div class="row"><span id="message" role="status"></span><button class="plain" id="skip">Sıradaki boş gruba git →</button></div>
+</section>
+<footer>
+<p><strong>Önce 22 kritik grubu incele.</strong> Sıralı çekimde kamera ilerlese de aynı kavşak veya yol bölümü devam ediyorsa “Aynı sahne”yi seç. Yeni bir konum başlıyorsa “Farklı sahneler”i seç. Geçişi biliyorsan “Tüm kareler”den işaretleyebilirsin.</p>
+<p>← → ile gezin, 1 / 2 / 3 ile karar ver. Kareye tıklayarak büyüt. Kapatmadan önce <strong>Kararları indir</strong> ile JSON dosyanı sakla.</p>
+<details><summary>Kapsam ve gruplama yöntemi</summary>
+<p>Veri v5’te 564 boş etiketli görüntü var. Burada 01_4885 serisindeki 295 ve 02_0036 serisindeki 206 kare yer alıyor. Kalan 63 görüntü bu serilere ait değil. Görseller özgün dosyalardan sayfaya gömüldü. Sayfa veri setini değiştirmez ve ağ bağlantısı kullanmaz.</p>
+<p>Her seride görüntüler dosya numarasına göre sıralandı. İki ardışık numaranın farkı 20’yi aştığında yeni bir inceleme grubu açıldı. Bu eşik yalnızca ön gruplama içindir. Numaralar zaman damgası değildir. Renk ve yerel kontrast farkları değişim adaylarını gösterir.</p>
+<p>Rozetler eski taslaktaki bölüm önerisini gösterir. Grupta eğitim ve test adayı bir aradaysa grup kritik sayılır. Benzer çiftler farklı aralıklardaki görsel özet eşleşmeleridir. Tek kalmış yedi kare kendi serisinde en yakın numaralı kareyle karşılaştırılır. Bu ek listeler isteğe bağlıdır.</p>
+<p>Aynı görüntü kaydındaki farklı sahneler tek başına bağımsız veri sayılmaz. %70 / %15 / %15 hedefi sonraki aşamada kaynak kayıtları ve bu kararlar birlikte kontrol edilerek değerlendirilecek.</p>
+</details>
+</footer>
+</main>
+<dialog id="zoom"><div class="row"><strong id="zoomTitle"></strong><div class="tools"><button id="back">← Kare</button><button id="forward">Kare →</button><button id="close">Kapat ×</button></div></div>
+<img id="big" alt="Büyütülmüş görüntü">
+<div class="row zoomBottom"><span id="zoomMeta"></span><label id="cutLabel"><input type="checkbox" id="cut">Bu kareyle yeni sahne başlıyor</label><label><input type="checkbox" id="flag">Çukur veya kasis olabilir</label></div></dialog>
+<script type="application/json" id="data">%%DATA%%</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {frames:F,cases:C,version,key,inventory}=JSON.parse($('data').textContent);
+const names={priority:'Kritik gruplar',pair:'Benzer çiftler',other:'Diğer gruplar',neighbor:'Tek kare karşılaştırmaları'};
+const buttons=[...document.querySelectorAll('[data-answer]')],scores=['same','different','unsure'],labels=['Aynı sahne','Farklı sahneler','Emin değilim'];
+const queues=Object.fromEntries(Object.keys(names).map(k=>[k,C.filter(c=>c.kind===k)]));
+const storeKey=version+'-'+key,blank=()=>({answer:'',cuts:[],note:''});
+let queue='priority',pos=0,mode='ends',zoomIndex=0,answers={},flags=new Set(),dirty=false;
+const current=()=>queues[queue][pos],pair=()=>['pair','neighbor'].includes(queue),result=()=>answers[current().id]??=blank();
+const make=(tag,txt,cls='')=>{let n=document.createElement(tag);n.className=cls;n.textContent=txt;return n};
+const pad=n=>String(n).padStart(4,'0'),cap=i=>pad(F[i].num),uri=i=>'data:image/jpeg;base64,'+F[i].jpg;
+const short=p=>p==='train'?'Eğitim':'Test';
+for(const [k,q] of Object.entries(queues))$('queue').add(new Option(names[k]+' ('+q.length+')',k));
+function pack(){
+ const decisions=C.filter(c=>{const v=answers[c.id];return v&&(v.answer||v.note||v.cuts.length)}).map(c=>({
+ caseId:c.id,kind:c.kind,frames:c.ids,series:c.ids.map(i=>F[i].series),numbers:c.ids.map(i=>F[i].num),...answers[c.id]}));
+ return {version,key,inventory,queue,pos,decisions,flaggedImages:[...flags],completedPriority:queues.priority.filter(c=>answers[c.id]?.answer).length}
+}
+function persist(){
+ dirty=true;
+ try{localStorage.setItem(storeKey,JSON.stringify(pack()));$('message').textContent='Bu tarayıcıya kaydedildi. Paylaşmak için JSON dosyasını indir.'}
+ catch{$('message').textContent='Notlar bu sekmede. Kapatmadan önce JSON dosyasını indir.'}
+}
+function restore(o){
+ if(o.version!==version||o.key!==key||o.inventory!==inventory||!Object.hasOwn(queues,o.queue)||!Number.isInteger(o.pos)||o.pos<0||o.pos>=queues[o.queue].length||!Array.isArray(o.decisions)||!Array.isArray(o.flaggedImages))throw Error();
+ const temp={};
+ for(const a of o.decisions){
+  const c=C.find(g=>g.id===a.caseId);
+  if(!c||Object.hasOwn(temp,c.id)||JSON.stringify(c.ids)!==JSON.stringify(a.frames)||!['',...scores].includes(a.answer)||typeof a.note!=='string'||a.note.length>800||!Array.isArray(a.cuts)||a.cuts.some(i=>c.ids.indexOf(i)<1)||new Set(a.cuts).size!==a.cuts.length||a.cuts.length&&(a.answer!=='different'||['neighbor','pair'].includes(c.kind)))throw Error();
+  temp[c.id]={answer:a.answer,note:a.note,cuts:a.cuts}
+ }
+ if(o.flaggedImages.some(i=>!Object.hasOwn(F,i)))throw Error();
+ answers=temp;flags=new Set(o.flaggedImages);queue=o.queue;pos=o.pos;
+}
+function status(){
+ const c=current(),r=result(),done=queues.priority.filter(g=>answers[g.id]?.answer).length;
+ $('count').textContent='Kritik '+done+' / '+queues.priority.length+'  ·  Toplam '+C.filter(g=>answers[g.id]?.answer).length+' karar';
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.answer===r.answer)));
+ $('clear').disabled=!r.answer;
+ $('boundaries').textContent=r.cuts.length?'Yeni sahne başlangıcı · '+r.cuts.map(cap).join(', '):r.answer==='different'&&!pair()?'İstersen “Tüm kareler” görünümünde yeni sahnenin ilk karesini işaretle.':'';
+ const left=queues[queue].filter(g=>!answers[g.id]?.answer).length;
+ $('skip').disabled=!left;$('skip').textContent=left?'Sıradaki boş gruba git ('+left+') →':'Bu liste tamamlandı';
+ const nav=$('steps');nav.replaceChildren();nav.style.setProperty('--n',queues[queue].length>24?19:queues[queue].length);
+ queues[queue].forEach((g,j)=>{
+ const b=make('button','');const a=answers[g.id]?.answer;b.dataset.choice=a||'';b.setAttribute('aria-current',String(j===pos));
+ b.title=(j+1)+' · '+F[g.ids[0]].series+' · '+cap(g.ids[0])+'–'+cap(g.ids.at(-1))+' · '+(a?labels[scores.indexOf(a)]:'Bekliyor');
+ b.setAttribute('aria-label',b.title);b.onclick=()=>go(j);nav.append(b)
+ })
+}
+function answer(v){
+ const r=result();
+ if(r.cuts.length&&v!=='different'&&!confirm('İşaretlediğin sahne başlangıçları kaldırılsın mı?'))return;
+ if(v!=='different')r.cuts=[];
+ r.answer=v;status();renderDeck();persist();
+}
+function markCut(j,value){
+ if(pair()||j<1)return;
+ const c=current(),r=result(),s=new Set(r.cuts);
+ if(value){s.add(c.ids[j]);r.answer='different'}else s.delete(c.ids[j]);
+ r.cuts=c.ids.filter(i=>s.has(i));status();renderDeck();persist()
+}
+function flagImage(i,checked){if(checked)flags.add(i);else flags.delete(i);renderDeck();persist()}
+function showZoom(j){
+ const c=current(),i=c.ids[j];if(!i)return;
+ zoomIndex=j;$('zoomTitle').textContent=F[i].series+' · '+cap(i)+'   ('+(j+1)+' / '+c.ids.length+')';
+ $('zoomMeta').textContent='Taslak · '+short(F[i].proposal);$('big').src=uri(i);
+ $('cutLabel').hidden=j===0||pair();$('cut').checked=result().cuts.includes(i);$('flag').checked=flags.has(i);
+ $('back').disabled=j===0;$('forward').disabled=j===c.ids.length-1;
+ if(!$('zoom').open)$('zoom').showModal()
+}
+function renderDeck(){
+ const c=current(),r=result(),n=c.ids.length,deck=$('deck'),bar=$('bar');
+ deck.replaceChildren();bar.replaceChildren();
+ const add=(m,text)=>{const a=make('button',text);a.setAttribute('aria-pressed',String(mode===m));a.onclick=()=>{mode=m;renderDeck()};bar.append(a)};
+ let positions;
+ if(pair()){positions=[0,1]}
+ else{
+  add('ends',n>4?'İlk 2 + son 2':'Genel görünüm');
+  const targets=[...new Set([...c.edges,...c.peaks])].sort((a,b)=>a-b);
+  for(const j of targets){
+   const why=c.edges.includes(j)?c.peaks.includes(j)?'Geçiş ve değişim':'Bölüm geçişi':'Görsel değişim';
+   add('at'+j,why+' · '+cap(c.ids[j-1])+' → '+cap(c.ids[j]));
+  }
+  add('all','Tüm kareler ('+n+')');
+  if(mode==='ends')positions=[...new Set([0,1,n-2,n-1])].sort((a,b)=>a-b);
+  else if(mode==='all')positions=c.ids.map((_,j)=>j);
+  else{const j=Number(mode.slice(2));positions=[j-1,j]}
+ }
+ deck.className=mode==='all'?'all':'';
+ deck.style.setProperty('--cols',positions.length);deck.style.setProperty('--width',positions.length===2?'min(100%, 990px)':'100%');
+ const tentative=queue==='priority'?'Eğitim ve test rozetleri önceki taslaktan geliyor. ':'';
+ $('helper').textContent=pair()?'Bu karar yalnızca gösterilen iki kare için geçerli. Görüntüyü büyütmek için tıkla.':mode==='all'?'Yeni sahne başlıyorsa o sahnenin ilk karesini işaretle. Birden fazla geçiş seçebilirsin.':mode==='ends'?tentative+(n>4?'Aradaki kareleri üstteki düğmelerden inceleyebilirsin.':'Bu gruptaki tüm kareler gösteriliyor.'):'Bunlar sıradaki iki mevcut kare. Kararın grubun tamamı için geçerli. Diğer kareleri de kontrol et.';
+ for(const j of positions){
+  const i=c.ids[j],f=F[i],fig=make('figure','','card'),head=make('figcaption','');
+  const role=pair()?f.series:mode==='ends'&&n>4?(j<2?'Başlangıç':'Son'):(j+1)+' / '+n;
+  head.append(make('strong','#'+cap(i)),make('b',role));
+  const b=make('button','','photo');b.setAttribute('aria-label','Büyüt · '+f.name);
+  const img=document.createElement('img');img.alt=f.name;img.loading='lazy';img.src=uri(i);
+  b.append(img,make('span','⤢'));b.onclick=()=>showZoom(j);
+  const foot=make('div','','subline');foot.append(make('span',short(f.proposal),'tag '+f.proposal));
+  if(!pair()&&j>0&&mode==='all'){
+   const lab=make('label',''),box=document.createElement('input');box.type='checkbox';box.checked=r.cuts.includes(i);box.onchange=()=>markCut(j,box.checked);lab.append(box,'Yeni sahne');foot.append(lab)
+  }else if(r.cuts.includes(i))foot.append(make('span','Yeni sahne','tag flag'));
+  else if(!pair())foot.append(make('span',(j+1)+'. kare'));
+  if(flags.has(i))foot.append(make('span','Etiketi kontrol et','tag flag'));
+  fig.append(head,b,foot);deck.append(fig)
+ }
+}
+function go(j){
+ if(j<0||j>=queues[queue].length)return;
+ pos=j;mode='ends';const c=current(),a=c.ids[0],b=c.ids.at(-1),n=c.ids.length;
+ $('title').textContent=pair()?F[a].series+' · '+cap(a)+' ↔ '+F[b].series+' · '+cap(b):F[a].series+' · '+cap(a)+' – '+cap(b);
+ $('subtitle').textContent=queue==='pair'?'Farklı aralıklardan benzer görünen iki kare':queue==='neighbor'?'Tek kare ve numarası en yakın komşusu':n+' kare · '+(queue==='priority'?'Eğitim ve test adayları aynı aralıkta':'Aynı taslak bölümündeki kareler');
+ $('question').textContent=pair()?'İki kare aynı sahneyi mi gösteriyor?':'Grubun tamamı aynı sahne mi?';
+ $('guide').textContent=pair()?'Yol çizgileri, binalar ve kavşağı karşılaştır.':'Yol, kavşak ve sabit çevre işaretlerini karşılaştır.';
+ $('queue').value=queue;$('index').textContent=(j+1)+' / '+queues[queue].length;
+ $('prev').disabled=!j;$('next').disabled=j===queues[queue].length-1;
+ $('note').value=result().note;status();renderDeck()
+}
+$('queue').onchange=e=>{queue=e.target.value;go(0)};
+$('prev').onclick=()=>go(pos-1);$('next').onclick=()=>go(pos+1);
+buttons.forEach(b=>b.onclick=()=>answer(b.dataset.answer));$('clear').onclick=()=>answer('');
+$('note').oninput=e=>{result().note=e.target.value;persist()};
+$('skip').onclick=()=>{const q=queues[queue];for(let j=1;j<=q.length;j++){let i=(pos+j)%q.length;if(!answers[q[i].id]?.answer){go(i);break}}};
+$('back').onclick=()=>showZoom(zoomIndex-1);$('forward').onclick=()=>showZoom(zoomIndex+1);
+$('close').onclick=$('big').onclick=()=>$('zoom').close();
+$('cut').onchange=e=>markCut(zoomIndex,e.target.checked);
+$('flag').onchange=e=>flagImage(current().ids[zoomIndex],e.target.checked);
+document.addEventListener('keydown',e=>{
+ if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const d=e.key==='ArrowRight'?1:-1;if($('zoom').open)showZoom(zoomIndex+d);else go(pos+d)}
+ if(!$('zoom').open&&['1','2','3'].includes(e.key))answer(scores[Number(e.key)-1])
+});
+$('save').onclick=()=>{
+ const link=make('a','');link.href=URL.createObjectURL(new Blob([JSON.stringify(pack(),null,2)],{type:'application/json'}));link.download='D1-negatif-sahne-kararlari-'+Date.now()+'.json';
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),3000);dirty=false;
+ $('message').textContent='İndirme başlatıldı. Karar dosyasını sakla.'
+};
+$('open').onclick=()=>$('upload').click();
+$('upload').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const o=JSON.parse(await file.text());if(pack().decisions.length&&!confirm('Mevcut notların yerine dosyadaki kararlar yüklensin mi?'))return;restore(o);go(pos);persist();dirty=false;$('message').textContent='Kararlar geri yüklendi.'}
+ catch{$('message').textContent='Dosya bu incelemeyle uyumlu değil. Mevcut kararlar korundu.'}
+ finally{e.target.value=''}
+};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+try{const cached=localStorage.getItem(storeKey);if(cached){restore(JSON.parse(cached));$('message').textContent='Önceki yerel notlar açıldı.'}}catch{}
+go(pos);
+</script>
+</body></html>

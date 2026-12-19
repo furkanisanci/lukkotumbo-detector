@@ -1,5 +1,12 @@
 # Team annotation and handback
 
+For the team's Windows **1.5.3 Ctrl+S v2** package, use the
+[download and save guide](ANNOTATOR_1_5_3.md). In this build an explicit
+save can convert an editable box to a rectangular polygon. Check the
+object boundary and class before saving. An empty image requires a
+visual check before Ctrl+S. The instructions below describe the earlier
+source workflow and private batch handback.
+
 ## Assign and label
 
 1. The owner gives each teammate an assigned contributor ID, dataset key and

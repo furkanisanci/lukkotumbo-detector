@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LukkoTumbo · 50 kasis görüntüsü</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--text:#112e38;--green:#00675e;--line:#cbd9dc;--pale:#edf4f4;--dim:#4d6570;font:15px/1.45 'Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--pale)}
+body,h1,p,figure{margin:0}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer;background:white;border:1px solid var(--line);border-radius:8px;min-height:38px;padding:7px 13px;font-weight:600}
+button:disabled{opacity:.42;cursor:default}button:enabled:hover,select:hover{border-color:#008876;box-shadow:0 0 0 2px #00a38b25}
+:focus-visible{outline:3px solid #e6a438;outline-offset:3px}button.primary{background:var(--green);border-color:var(--green);color:white}
+header{background:#102e3a;color:#fff}.row,.tools,figcaption,.line,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row,.line,figcaption{justify-content:space-between}.row,main{width:min(1360px,94%);margin:auto}.row{padding:13px 0}
+.logo{font-size:21px;font-weight:750;letter-spacing:-.7px}.crumb{color:#abd2cf;font-size:14px;border-left:1px solid #50717c;padding-left:13px;margin-left:5px}
+header button{color:#eaf9fa;border:1px solid #52717c;background:transparent}header .export{background:#a2f1d7;color:#0c3836;border-color:#a2f1d7}
+main{padding:15px 0 30px}.count{font-variant-numeric:tabular-nums;font-weight:700;font-size:16px;min-width:60px;text-align:center}
+h1{font-size:clamp(18px,2vw,24px);letter-spacing:-.55px;line-height:1.3}
+small,.dim,footer{font-size:13px;color:var(--dim)}
+#ticks{display:grid;grid-template-columns:repeat(50,minmax(0,1fr));gap:4px;padding:5px 0 8px}
+#ticks button{min-height:20px;position:relative;padding:0;border:0;background:transparent;box-shadow:none}
+#ticks button:before{content:'';position:absolute;inset:7px 0;background:#c4d2d7;border-radius:4px}
+#ticks button[data-score="uygun"]:before{background:#007c68}
+#ticks button[data-score="duzelt"]:before{background:#d17b19}
+#ticks button[data-score="belirsiz"]:before{background:#8376b4}
+#ticks button[aria-current=true]:before,#ticks button:hover:before{inset:4px 0;outline:2px solid #143a49;outline-offset:1px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:white;border:1px solid #d5e0e2;border-radius:12px;overflow:hidden}
+figcaption{padding:9px 14px;font-weight:650}figcaption span{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:#476570}
+.dot{width:12px;height:12px;display:inline-block;background:#50ecc344;border:2px solid #05ac83}
+.view{display:grid;place-items:center;position:relative;padding:0;border:0;background:#0e222a;cursor:zoom-in;border-radius:0;width:100%;height:clamp(286px,calc(100vh - 399px),610px)}
+svg{display:block;width:100%;height:100%;position:absolute;inset:0}.view:focus-visible{outline-offset:-3px}
+.expand{position:absolute;bottom:9px;right:10px;padding:4px 9px;border-radius:6px;color:white;background:#0a252dd9;font-size:13px;font-weight:500}
+#meta{padding:10px 1px;color:#425962;font-size:13px;overflow-wrap:anywhere}.review{padding:14px 16px}
+#question{font-size:16px;font-weight:700}.choice{display:flex;gap:8px;flex-wrap:wrap}
+.choice button[aria-pressed=true]{color:white;background:#00675e;border-color:transparent}.choice button[data-pick=duzelt][aria-pressed=true]{background:#984611}.choice button[data-pick=belirsiz][aria-pressed=true]{background:#605088}
+#note{margin-top:11px;width:100%;font-size:14px;border:1px solid var(--line);border-radius:7px;background:#f9fbfc;padding:9px 12px}
+#note::placeholder{color:#5d737c}.plain{border:0;font-size:13px;color:var(--dim);text-decoration:underline}
+#summary{padding-top:10px;color:#325663;font-size:14px;font-variant-numeric:tabular-nums}
+footer{padding:13px 2px}footer p{margin-bottom:5px}#msg{color:#00665c;font-weight:600}
+dialog{background:#0d222b;color:white;border:0;border-radius:12px;padding:12px;width:min(96vw,1200px);max-width:98vw;max-height:98dvh}
+dialog::backdrop{background:#08191eee}dialog button{background:#153943;border-color:#5a787f}#large{height:calc(95dvh - 88px);position:relative;cursor:zoom-out;margin-top:8px}
+label{cursor:pointer}input[type=checkbox]{accent-color:#007a68;width:17px;height:17px;vertical-align:-3px}
+@media(min-width:1450px){.row,main{width:min(1480px,94%)}}
+@media(max-width:740px){:root{font-size:14px}.pair{grid-template-columns:1fr}.pair figure:first-child{display:none}.view{height:min(88vw,55dvh)}.choice button{padding:6px 9px}.row,main{width:94%}#ticks{grid-template-columns:repeat(25,minmax(0,1fr));gap:0 4px}.tools{gap:7px}main{padding-top:11px}.row{padding:10px 0}#meta{font-size:12px}.review{padding:12px}#large{height:calc(90dvh - 140px)}}
+</style>
+</head>
+<body>
+<header><div class="row"><div class="tools"><span class="logo">LukkoTumbo</span><span class="crumb">D1 / Veri v3</span></div>
+<div class="tools"><button id="open">Notları aç</button><input id="upload" type="file" accept=".json,application/json" hidden><button class="export" id="save">Notları indir ↓</button></div></div></header>
+<main>
+<div class="line"><div><h1>Kasis etiketlerini incele</h1><p class="dim">1.541 görüntüden rastgele seçilmiş 50 örnek</p></div>
+<div class="tools"><button id="prev" aria-label="Önceki görüntü">← Önceki</button><span class="count" id="index" aria-live="polite"></span><button class="primary" id="next">Sonraki →</button></div></div>
+<nav id="ticks" aria-label="Görüntü seç"></nav>
+<div class="pair">
+<figure class="card"><figcaption>Orijinal <span id="dims"></span></figcaption><button class="view" id="raw" aria-label="Orijinali büyüt"><svg id="before" viewBox="0 0 1000 1000"></svg><span class="expand">⤢ Büyüt</span></button></figure>
+<figure class="card"><figcaption><span><i class="dot"></i><b id="boxes"></b></span><label><input id="on" type="checkbox" checked> Etiketi göster</label></figcaption><button class="view" id="overlay" aria-label="Etiketli görüntüyü büyüt"><svg id="after" viewBox="0 0 1000 1000"></svg><span class="expand">⤢ Büyüt</span></button></figure>
+</div>
+<div id="meta" class="line"><span id="source"></span><span id="ident"></span></div>
+<section class="review card">
+<div class="line"><div><div id="question">Dikdörtgen kasisin sınırlarına uyuyor mu?</div><p class="dim">Kenarlarda fazladan asfalt veya dışarıda kalan kasis var mı?</p></div>
+<div class="choice"><button data-pick="uygun">1 · Uygun</button><button data-pick="duzelt">2 · Düzeltmeli</button><button data-pick="belirsiz">3 · Emin değilim</button><button id="clear" class="plain">Seçimi kaldır</button></div></div>
+<input id="note" type="text" maxlength="800" aria-label="Bu görüntüye not ekle" placeholder="İsteğe bağlı not ekle…">
+<div class="line"><span id="summary" role="status"></span><button id="skip" class="plain">Sıradaki boş örneğe git →</button></div>
+</section>
+<footer><p>Görseli büyütmek için tıkla. <b>← →</b> ile gezin, <b>E</b> ile etiketi açıp kapat. Seçim yapmadan da ilerleyebilirsin.</p>
+<p>Notlar veri setini değiştirmez. Kapatmadan önce <b>Notları indir</b> ile JSON dosyanı kaydet. Aynı 50 örnekle devam etmek için <b>Notları aç</b> seçeneğini kullan.</p>
+<p id="msg" role="status"></p></footer>
+</main>
+<dialog id="zoom"><div class="line"><strong id="zoomtitle"></strong><div class="tools"><button id="back">←</button><button id="forward">→</button><button id="swap">Etiketi gizle</button><button id="close">Kapat ×</button></div></div><div id="large"><svg id="zoomImage" viewBox="0 0 1000 1000"></svg></div></dialog>
+<script id="data" type="application/json">%%SAMPLE%%</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {items,seed}=JSON.parse($('data').textContent),N=items.length;
+const choices=['uygun','duzelt','belirsiz'],format='D1-dikdortgen-50-v1',buttons=[...document.querySelectorAll('[data-pick]')];
+let index=0,dirty=false,zoomLayer=true,notes=items.map(()=>({score:'',text:''}));
+const ticks=items.map((it,j)=>{const b=document.createElement('button');b.onclick=()=>go(j);$('ticks').append(b);return b});
+function draw(id,it,show){
+ const svg=$(id);svg.replaceChildren();
+ function add(tag,atts){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(atts))e.setAttribute(k,v);svg.append(e)}
+ add('image',{width:1000,height:1000,href:'data:image/jpeg;base64,'+it.photo});
+ if(!show)return;
+ for(const v of it.paths){
+  const points=v.map(n=>n*1000).join(' ');
+  add('polygon',{points,stroke:'#102932','stroke-width':5.5,fill:'none'});
+  add('polygon',{points,stroke:'#48ffcb','stroke-width':3.3,fill:'#2bffb5','fill-opacity':0.16});
+ }
+}
+function redrawZoom(){
+ $('zoomtitle').textContent=(index+1)+' / '+N+' · '+(zoomLayer?'Etiketli':'Orijinal');
+ $('swap').textContent=zoomLayer?'Etiketi gizle':'Etiketi göster';
+ $('back').disabled=index===0;$('forward').disabled=index===N-1;draw('zoomImage',items[index],zoomLayer)
+}
+function updateScores(){
+ const scores=choices.map(k=>notes.filter(n=>n.score===k).length),left=notes.filter(n=>!n.score).length;
+ $('summary').textContent=(N-left)+' / '+N+' değerlendirildi     ·     '+scores[0]+' uygun     ·     '+scores[1]+' düzeltmeli     ·     '+scores[2]+' belirsiz';
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(notes[index].score===b.dataset.pick)));
+ $('clear').disabled=!notes[index].score;$('skip').disabled=!left;
+ ticks.forEach((b,j)=>{const score=notes[j].score;b.dataset.score=score;b.setAttribute('aria-current',String(index===j));
+ b.title='Görüntü '+(j+1)+' · '+({uygun:'Uygun',duzelt:'Düzeltmeli',belirsiz:'Emin değilim'}[score]||'Henüz değerlendirilmedi');b.setAttribute('aria-label',b.title)})
+}
+function go(j){
+ if(j<0||j>=N)return;
+ index=j;const it=items[j];
+ $('index').textContent=(j+1)+' / '+N;$('prev').disabled=!j;$('next').disabled=j===N-1;
+ $('dims').textContent=it.size+' × '+it.size+' px';$('boxes').textContent='Kasis · '+it.paths.length+' dikdörtgen';
+ $('source').textContent=it.source+'  /  '+it.name;$('ident').textContent='Kimlik '+it.id;
+ draw('before',it,false);draw('after',it,$('on').checked);
+ $('note').value=notes[j].text;updateScores();if($('zoom').open)redrawZoom()
+}
+function changed(){dirty=true;$('msg').textContent='Kaydedilmemiş notlar var.'}
+function setScore(v){notes[index].score=v;changed();updateScores()}
+buttons.forEach(b=>b.onclick=()=>setScore(b.dataset.pick));$('clear').onclick=()=>setScore('');
+$('note').oninput=e=>{notes[index].text=e.target.value;changed()};
+$('skip').onclick=()=>{for(let k=1;k<=N;k++){const j=(index+k)%N;if(!notes[j].score){go(j);break}}};
+$('prev').onclick=$('back').onclick=()=>go(index-1);$('next').onclick=$('forward').onclick=()=>go(index+1);
+$('on').onchange=()=>draw('after',items[index],$('on').checked);
+function openZoom(v){zoomLayer=v;redrawZoom();$('zoom').showModal()}
+$('raw').onclick=()=>openZoom(false);$('overlay').onclick=()=>openZoom($('on').checked);
+$('close').onclick=$('large').onclick=()=>$('zoom').close();
+$('swap').onclick=()=>{zoomLayer=!zoomLayer;redrawZoom()};
+document.addEventListener('keydown',e=>{
+ if(e.target===$('note')||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1))}
+ if(e.key.toLowerCase()==='e'){if($('zoom').open)$('swap').click();else $('on').click()}
+ if(!$('zoom').open&&['1','2','3'].includes(e.key))setScore(choices[Number(e.key)-1])
+});
+$('save').onclick=()=>{
+ const data={format,seed,current:index,items:items.map((v,j)=>({id:v.id,labelSha:v.labelSha,...notes[j]}))};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='D1-dikdortgen-50-'+Date.now()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+ dirty=false;$('msg').textContent='İndirme başlatıldı. Devam etmek için bu JSON dosyasını sakla.'
+};
+$('open').onclick=()=>$('upload').click();
+$('upload').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const x=JSON.parse(await file.text());
+  if(x.format!==format||x.seed!==seed||!Array.isArray(x.items)||x.items.length!==N||!Number.isInteger(x.current)||x.current<0||x.current>=N)throw Error();
+  const restored=x.items.map((n,j)=>{if(n.id!==items[j].id||n.labelSha!==items[j].labelSha||!['',...choices].includes(n.score)||typeof n.text!=='string'||n.text.length>800)throw Error();return {score:n.score,text:n.text}});
+  if(dirty&&!confirm('Kaydedilmemiş notların yerine dosyadaki notlar yüklensin mi?'))return;
+  notes=restored;dirty=false;go(x.current);$('msg').textContent='Notlar açıldı.'
+ }catch{$('msg').textContent='Dosya bu 50 örneğe ait geçerli bir not dosyası değil. Mevcut notlar korundu.'}
+ finally{e.target.value=''}
+};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});go(0)
+</script></body></html>

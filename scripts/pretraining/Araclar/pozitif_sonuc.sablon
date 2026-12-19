@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>LukkoTumbo · D1 sahne kararları</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#12333d;background:#f1f5f6;font:15px/1.5 "Segoe UI",sans-serif}main,.shell{width:min(1120px,94%);margin:auto}nav{background:#102e3a;color:#fff}.shell,header,.filters,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.shell,header,.row{justify-content:space-between}.shell{padding:14px 0}.brand{font-weight:750;font-size:20px;letter-spacing:-.6px}.shell span{font-size:14px;color:#c2e6df}h1,h2,p,figure{margin:0}h1{font-size:clamp(23px,3vw,32px);line-height:1.2;letter-spacing:-.8px;margin:26px 0 10px}h2{font-size:21px;margin:24px 0 8px;letter-spacing:-.4px}p{margin:5px 0}main{padding-bottom:40px}a{color:#006458;text-underline-offset:3px}nav a{color:white}strong{font-weight:650}.sub{color:#4d626b;font-size:14px}.grid,.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}.grid div,.panel,article{background:white;border:1px solid #d5e0e2;border-radius:12px;overflow:hidden}.grid div{padding:13px 15px}.grid b{font-size:24px;color:#00675e;margin-right:8px}.grid p{font-size:14px;color:#49616d;margin:1px 0}main>.panel{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:10px 12px;border-bottom:1px solid #dde6e8}th:first-child,td:first-child{text-align:left}th{background:#1b3d49;color:white;font-size:14px}tbody tr:nth-child(even){background:#f6fafb}tfoot{font-weight:650}.warn{background:#fff4d9;border-left:4px solid #d79632;padding:10px 15px;margin-top:12px}.warn p{margin:3px 0}
+summary{font-weight:650;cursor:pointer;color:#11544f;padding:9px 0}details{margin-top:12px;border-top:1px solid #d5e0e2}details p{max-width:95ch;margin:7px 0}.filters{gap:7px;padding:8px 0}button,select{font:600 14px "Segoe UI",sans-serif;min-height:37px;background:white;border:1px solid #c5d6db;border-radius:8px;padding:8px 12px;color:#12333d;cursor:pointer}button[aria-pressed=true]{color:white;background:#00675e;border-color:#00675e}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e8ad41;outline-offset:2px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;margin-top:9px}header,.txt{padding:9px 12px}header span{font-size:13px;font-weight:650;color:#0a665c;background:#dff4e9;border-radius:5px;padding:2px 6px}article:not([data-group=ayni_sahne]) header span{background:#f0eafa;color:#644188}.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.pics img{display:block;width:100%;height:auto;cursor:zoom-in}figcaption{font-size:13px;background:#eaf1f3;padding:6px;overflow-wrap:anywhere;min-height:32px}.route{font-weight:600}.txt{font-size:14px}.txt p:empty{display:none}.quote{color:#654615;font-style:italic}dialog{border:none;background:#102e3a;color:white;border-radius:12px;width:min(95vw,calc(92dvh - 60px));padding:10px}dialog img{width:100%;display:block;cursor:zoom-out;margin-top:7px}dialog::backdrop{background:#0b1c29dc}.links{display:flex;gap:16px;flex-wrap:wrap;padding:6px 0}#n{font-weight:600;margin-left:auto}
+@media(max-width:780px){.cards,.grid{grid-template-columns:1fr}.grid{gap:5px}.grid div{padding:7px 10px}.grid b{font-size:19px}.grid p{font-size:13px}.filters{gap:6px}button,select{padding:6px 9px;font-size:13px}h1{margin-top:17px}.shell{gap:5px}.brand{font-size:18px}}
+</style></head>
+<body>
+<nav><div class="shell"><div class="brand">LukkoTumbo <span> &nbsp; / &nbsp; D1 · Veri_v5</span></div><div class="links"><a href="#review">32 çift</a><a href="#files">Kayıtlar</a></div></div></nav>
+<main>
+<h1>32 çiftin tamamı aynı bölümde tutuldu</h1>
+<p>Önceki Veri_v5 taslağında bu çiftlerin her birinin iki fotoğrafı farklı bölümlerdeydi. Yeni hesapta her çift tek bölümde kalıyor. Orijinal dosyalar ve kararlar korundu.</p>
+<div class="grid">
+<div><b>16</b><strong>Aynı sahne</strong><p>4 çukur ve 12 kasis çifti.</p></div>
+<div><b>10</b><strong>Ayna notu</strong><p>İki yön de eğitim bölümünde tutuldu.</p></div>
+<div><b>6</b><strong>Diğer belirsiz çiftler</strong><p>Kararları değiştirmeden birlikte tuttuk.</p></div>
+</div>
+<p class="sub">“Emin değilim” yanıtı verilen 16 çift son iki kutuda gösteriliyor. “Farklı sahneler” yanıtı yok. Önceden incelenen 49 görüntünün hepsi mevcut.</p>
+<h2>Önerilen dağılım</h2>
+<div class="panel"><table><thead><tr><th>Bölüm</th><th>Görüntü</th><th>Pay</th><th>Çukur var</th><th>Kasis var</th><th>İkisi</th><th>Negatif</th><th>Grup</th></tr></thead><tbody>%%ROWS%%</tbody>
+<tfoot><tr><td>Toplam</td><td>3.183</td><td>%100</td><td>766</td><td>1.875</td><td>22</td><td>564</td><td>736</td></tr></tfoot></table></div>
+<p class="sub">“İkisi” sütunundaki görüntüler çukur ve kasis sütunlarında da sayıldı. Grup, aynı bölüme ayrılan dosya kümesini ifade eder. Bir grupta birden çok sahne olabilir.</p>
+<div class="warn"><p><strong>Bu bir dağılım taslağı.</strong> Dosyalar taşınmadı ve eğitim başlamadı. İndirilen kaynakların hazır testinde bulunan 412 görüntünün 119’u eğitim, 16’sı doğrulama, 277’si test bölümüne önerildi. Sonuçları raporlarken projenin kendi veri ayrımı kullanıldığı belirtilmeli.</p>
+<p>Eğitimdeki 295 negatif gündüz, doğrulamadaki 206 negatif gece serisinden geliyor. Doğrulamanın %43,1’i negatif. Bu fark, özellikle yanlış alarm sonuçlarını etkileyebilir.</p></div>
+<details><summary>Gruplar ve inceleme sınırları</summary>
+<p>İki negatif seri ve 22 kritik negatif grubu bölünmedi. Önceki dosya aileleri ile video grupları korundu. Önceki incelemedeki 49 fotoğrafın 33’ü eğitim, 16’sı doğrulama bölümünde yer aldı. Bu görüntüler birer kez sayıldı.</p>
+<p>1.446 pozitif eşleşmenin 32’sinde kullanıcı kararı var. Geri kalan 1.414 otomatik aday da önlem olarak aynı bölümde tutuldu. Bu adayların aynı sahne olduğu doğrulanmadı. İncelenen eşleşmelerde bölüm geçişi kalmaması, olası tüm benzerliklerin bulunduğunu garanti etmez.</p>
+<p>10 ayna notuna ek olarak “Aynı sahne” seçilen 3 çiftte tarama ayna benzerliği buldu. Bu çiftler de eğitimde. 6. çift için sağdaki pic-263 tercih edildi. 8. çift için sağdaki pic-51 daha net görünüyor. Soldaki pic-33 için görüntü kalitesi kontrolü kaydedildi. Henüz hiçbir dosya elenmedi.</p>
+<p>736 grup bütün tutuldu. Birbirine bağlanan iki büyük grup 134 ve 157 görüntü içeriyor. Bunları eğitim bölümüne aldık. Çukur içeren görüntüler 536 / 115 / 115, her iki etiketi taşıyan görüntüler 16 / 3 / 3 olarak dağıtıldı. Diğer seçimlerde eski kaynak bölümleriyle olabildiğince az değişiklik hedeflendi.</p>
+<p>Görüntü ve etiket dosyaları SHA-256 ile doğrulandı. 73 eski karar, 427 dikdörtgen etiketli görüntü, 942 düzeltme işareti ve 8 özel kalite kontrol kaydı korundu. Yalnızca labels.zip dışarıda. Bu işlem etiketlerin doğruluğunu veya eğitim onayını belgelemiyor.</p></details>
+<section id="files"><h2>Yerel kayıtlar</h2>
+<div class="links"><a href="karar_ozeti.csv">32 karar ve notlar</a><a href="bolum_ozeti.csv">Bölüm sayıları</a><a href="bolum_taslagi.csv">3.183 görüntü</a><a href="gruplar.csv">736 grup</a><a href="eslesme_kontrolu.csv">1.446 eşleşme</a><a href="kararlar.json">Özgün JSON</a><a href="kontrol.json">Doğrulama</a></div></section>
+<section id="review"><h2>Kararlar ve fotoğraflar</h2>
+<p class="sub">İlk iki bölüm adı eski taslağı, ok işaretinden sonraki bölüm yeni öneriyi gösterir. Fotoğrafı büyütmek için üzerine tıkla.</p>
+<div class="filters"><button data-filter="all" aria-pressed="true">Tümü · 32</button><button data-filter="ayni_sahne" aria-pressed="false">Aynı sahne · 16</button><button data-filter="ayna_notu" aria-pressed="false">Ayna · 10</button><button data-filter="belirsiz_birlikte" aria-pressed="false">Diğer belirsizler · 6</button><button data-filter="pref" aria-pressed="false">Temsilci · 2</button><select id="cls" aria-label="Sınıf"><option value="all">Tüm sınıflar</option><option value="P">Çukur</option><option value="B">Kasis</option></select><span id="n" aria-live="polite">32 çift</span></div>
+<div class="cards">%%CARDS%%</div></section></main>
+<dialog id="zoom"><div class="row"><strong id="caption"></strong><button id="close">Kapat ×</button></div><img id="image" alt="Büyütülmüş görüntü"></dialog>
+<script>
+const $=id=>document.getElementById(id);
+let filter='all';
+function render(){
+ let count=0;
+ for(const el of document.querySelectorAll('article')){
+  const x=el.dataset;
+  el.hidden=!((filter==='all'||x.group===filter||(filter==='pref'&&['6','8'].includes(x.no)))&&($('cls').value==='all'||x.class===$('cls').value));
+  if(!el.hidden) count++
+ }
+ $('n').textContent=count+' çift';
+ for(const b of document.querySelectorAll('[data-filter]'))b.setAttribute('aria-pressed',String(b.dataset.filter===filter))
+}
+for(const b of document.querySelectorAll('[data-filter]'))b.onclick=()=>{filter=b.dataset.filter;render()};
+$('cls').onchange=render;
+for(const pic of document.querySelectorAll('figure img')){
+ pic.tabIndex=0;pic.setAttribute('role','button');pic.onclick=()=>{$('caption').textContent=pic.nextElementSibling.textContent;$('image').src=pic.src;$('zoom').showModal()};
+ pic.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pic.click()}}
+}
+$('close').onclick=$('image').onclick=()=>$('zoom').close()
+</script></body></html>

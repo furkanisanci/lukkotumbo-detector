@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D1 · Negatif sahne kararları ve bölümleme</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 18px 56px;max-width:1060px;background:#f6f7f9;color:#162c3b;font:16px/1.53 "Segoe UI",sans-serif}h1{font-size:clamp(28px,4vw,40px);margin:8px 0 12px;line-height:1.15;letter-spacing:-.03em}h2{font-size:23px;margin:32px 0 10px}p,li{max-width:86ch}small,header{font-weight:650;color:#315464}a{color:#006640;text-underline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:4px 18px}nav a{font-size:14px}section{overflow:auto;background:white;border-radius:10px;border:1px solid #d5dfe6;margin:14px 0}table{width:100%;border-spacing:0;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:10px 13px;border-bottom:1px solid #dde6ec;text-align:right}td:first-child,th:first-child{text-align:left}th{background:#193c4e;color:white;font-size:14px}tbody tr:last-child td{border:0}tbody tr:nth-child(even){background:#f3f7fa}.callout{background:#fff5da;border-left:4px solid #df9219;padding:14px 18px;max-width:none}.note{font-size:14px;color:#425866;margin-top:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(390px,100%),1fr));gap:16px}article{background:white;border:1px solid #d5dfe6;padding:12px;border-radius:10px}article div{display:flex;gap:6px}article a{flex:1;min-width:0;font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere}article img{width:100%;height:auto;display:block;margin:10px 0 4px}summary{cursor:pointer;font-weight:650;color:#04593e;padding:15px 0}details{margin:8px 0;border-top:1px solid #c8d6df}footer{margin-top:28px;border-top:1px solid #c8d6df}li{margin:6px 0}
+</style>
+<main>
+<small>LUKKOTUMBO &nbsp; / &nbsp; D1 &nbsp; / &nbsp; VERİ V5 &nbsp; · &nbsp; 18 ARALIK 2026</small>
+<h1>Negatif sahne kararları</h1>
+<p><strong>22 kritik grubun tamamı eşleşti.</strong> Bu gruplardaki 194 kare, iki serideki 501 karenin bir bölümünü kapsıyor. Geri kalan 307 kare ve diğer 63 negatif görüntü için bu dosyadan insan kararı türetilmedi.</p>
+<nav><a href="#grup">Kararlar</a><a href="#taslak">Dağılım</a><a href="#cift">Görsel karşılaştırma</a><a href="#dosya">Dosyalar</a></nav>
+<h2 id="grup">Eski taslak hangi sahneleri bölüyordu?</h2>
+<section><table>
+<thead><tr><th>Senin kararın</th><th>Grup</th><th>Kare</th><th>Eski geçiş</th><th>Yeni senaryoda</th></tr></thead>
+<tbody><tr><td>Aynı sahne</td><td>16</td><td>139</td><td>22</td><td>0</td></tr>
+<tr><td>Farklı sahneler</td><td>4</td><td>27</td><td>6</td><td>0</td></tr>
+<tr><td>Emin değilim</td><td>2</td><td>28</td><td>3</td><td>0</td></tr>
+<tr><td><strong>Toplam</strong></td><td>22</td><td>194</td><td>31</td><td>0</td></tr></tbody></table></section>
+<p class="note">Geçiş, bir kritik gruptaki ardışık iki örneğin farklı bölümlere atanmasıdır. Aynı sahne kararlarında 22 geçiş bulundu. Kalan 9 geçişin bir sızıntı oluşturduğu doğrulanmadı.</p>
+<p>Farklı sahne seçilen dört grupta yeni sahnenin ilk karesi işaretlenmemiş. İki grupta da karar belirsiz. Bu altı grubu bütün tuttuk. Kareler arasındaki süreyi bağımsız çekim kanıtı saymadık.</p>
+<details><summary>22 grubun numaralarını ve kararlarını gör</summary><section><table><thead><tr><th>Seri</th><th>Dosya aralığı</th><th>Kare</th><th>Karar</th><th>Eski geçiş</th><th>Yeni geçiş</th></tr></thead><tbody>%%KARAR%%</tbody></table></section></details>
+<h2 id="taslak">3.183 görüntü için bölümleme hesabı</h2>
+<p class="callout"><strong>Karar bekleyen konu kaynak test kümesi.</strong> %70 / %15 / %15 için örnek bir yuvarlama 2.228 eğitim, 478 doğrulama ve 477 test görüntüsü verir. Kaynağında test işareti olan 412 görüntü, aynı dosya kökündeki diğer 124 varyantla birlikte en az 536 yer gerektiriyor. Bu 59 görüntülük fark, yalnızca ad köklerini hesaba katıyor.</p>
+<p><strong>Kaynak testi koruyan senaryo.</strong> Aşağıdaki sayılar bir hesaplama örneğidir. Veri v5 değişmedi. Hiçbir görüntü taşınmadı ve eğitim başlatılmadı.</p>
+<section><table><thead><tr><th>Bölüm</th><th>Toplam</th><th>Pay</th><th>Çukur var</th><th>Kasis var</th><th>İkisi</th><th>Negatif</th><th>Kaynak test</th></tr></thead><tbody>%%BOLUM%%
+<tr><td><strong>Toplam</strong></td><td>3.183</td><td>%100</td><td>766</td><td>1.875</td><td>22</td><td>564</td><td>412</td></tr></tbody></table></section>
+<p class="note">Çukur ve kasis sütunları iki sınıfı birlikte içeren görüntüleri de sayar. İki sınıf birlikte olduğunda toplamda tek görüntü sayılır. Sayılar görüntü adedidir.</p>
+<ul>
+<li><strong>Negatifler.</strong> 01_4885 serisinin 295 karesi eğitimde, 02_0036 serisinin 206 karesi doğrulamada, kaynakta test olan diğer 63 görüntü testte modelleniyor. İlk iki serinin tamamı kaynakta eğitimdeydi. Eski otomatik taslakta bunların 39 ve 46 tanesi benzerlik nedeniyle testte görünüyordu.</li>
+<li><strong>Temsil riski.</strong> Eğitimdeki tüm negatifler bir gündüz serisinden, doğrulamadakiler bir gece serisinden geliyor. Doğrulamanın yaklaşık %44’ü negatif. Bu koşullarda sonuçlar aydınlatma farkından etkilenebilir. Farklı sürüşlerden gündüz ve gece örnekleri eklemek dengeyi iyileştirebilir.</li>
+<li><strong>Çukur.</strong> 766 çukurlu görüntünün 536 / 115 / 115 olarak dağıtılması hedefe çok yakın. Hesapta 25 gruptaki 81 eski test adayına 17 çukurlu görüntü daha eklendi. 56 görüntü de doğrulamaya ayrıldı. Bu 154 görüntü yalnızca çukur içeren tam gruplardan, model sonuçlarına bakılmadan seçildi. Sekiz özel inceleme kaydı bu seçimlere dahil edilmedi.</li>
+<li><strong>Testin neden 782 olduğu.</strong> Eski taslağın 751 test görüntüsünden 85 seri karesi ayrılıyor. Garaj görüntüleri ve aynı video numaralarını birlikte tutmak için 18 kare, çukur temsili için 98 kare ekleniyor. Bu seçimler senaryoya özgü. 536 görüntü, yalnızca ad kökü kuralıyla bulunan alt sınır.</li>
+</ul>
+<details><summary>Toplam oranı %70 / %15 / %15 yapmanın etkisi</summary>
+<p>Çukurlu ve negatif görüntülerin yukarıdaki dağılımını sabit tutarsak yalnız kasis içeren görüntüler için aşağıdaki sayıların sağlanması gerekir.</p>
+<section><table><thead><tr><th>Yalnız kasis</th><th>Eğitim</th><th>Doğrulama</th><th>Test</th></tr></thead><tbody>
+<tr><td>Kaynak testi koruyan örnek</td><td>1.097</td><td>152</td><td>604</td></tr>
+<tr><td>Hedef için gereken</td><td>1.397</td><td>157</td><td>299</td></tr></tbody></table></section>
+<p>Bu hesapta testteki 305 yalnız kasis görüntüsünün yeri değişmeli. Kaynakta test olarak işaretli 338 yalnız kasis görüntüsü zaten 299 sınırını aşıyor. Kaynak testinin geçmişte bağımsız değerlendirme için kullanılıp kullanılmadığı kesinleşmeden yeniden dağıtım yapılmadı.</p>
+</details>
+<h2 id="cift">İki seriyle ilgili görsel benzerlikler</h2>
+<p>Önceki gruplama, 85 seri karesini ve 56 etiketli görüntüyü tek bir grupta birleştirmişti. Küçük gri tonlu bir özet olan dHash, farklı yol çizgileri ve kavşakları da eşleştirebiliyor. İki seri dışındaki eski gruplar korundu. 66 eşleşme senaryoda bölüm sınırlarını aşıyor. Bunlar aynı kaynak oldukları kesinleşmiş çiftler değil. Görsel karşılaştırma için aşağıda yer alıyorlar.</p>
+<details><summary>66 çifti yan yana incele</summary>
+<p class="note">Büyük halini görmek için fotoğrafa tıkla. dHash değeri küçüldükçe iki görüntünün özeti daha benzerdir. Görüntüler yerel Veri_v5 klasöründen açılır.</p><div class="grid">%%CIFTLER%%</div></details>
+<footer id="dosya"><h2>Yerel kayıtlar</h2>
+<nav><a href="kararlar.json">Özgün kararlar</a><a href="kritik_gruplar.csv">22 grup</a><a href="negatifler.csv">564 negatif</a><a href="bolum_ozeti.csv">Bölüm özeti</a><a href="tum_veri_senaryosu.csv">Tam senaryo</a><a href="benzerlik_adaylari.csv">66 çift</a><a href="kontrol.json">Doğrulama</a></nav>
+<p class="note">3.183 görüntü ve etiket çiftinin SHA-256 özetleri doğrulandı. Yalnızca labels.zip dışarıda. Şekil filtresi uygulanmadı. 942 kaynak düzeltme işareti ile 8 özel inceleme kaydı korunuyor. Sahne kararları etiketlerin eğitim onayını değiştirmez. CSV dosyaları yalnızca planlama içindir.</p></footer>
+</main></html>
