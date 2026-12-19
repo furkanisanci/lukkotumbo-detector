@@ -59,7 +59,10 @@ def run_job(request,output):
     name=str(data['image']).replace('\\','/')
     if Path(name).is_absolute() or ':' in name or any(p in ('','..','.') for p in name.split('/')):raise ValueError('Unsafe image path')
     image=local_path(ROOT/name)
-    if not any(image.is_relative_to(ROOT/p) for p in ('datasets/raw','datasets/staging','datasets/imports')):raise ValueError('Image must be in local raw/staging/imported data')
+    is_job_input = (request.name == 'request.json' and request.parent.name == data.get('job_id')
+                    and image.parent == request.parent and image.name in ('input.jpg', 'input.jpeg', 'input.png'))
+    if not is_job_input and not any(image.is_relative_to(ROOT/p) for p in ('datasets/raw','datasets/staging','datasets/imports')):
+        raise ValueError('Image must be in local raw/staging/imported data or the current job input')
     frame=cv2.imread(str(image))
     if frame is None:raise ValueError('Unreadable image')
     cid,box=validate_request(data,frame.shape)
@@ -70,7 +73,7 @@ def run_job(request,output):
         'group_id':data['source_image_id'],'split':'unassigned','status':'proposed','negative':False,
         'instances':[{'class_id':cid,'box':box}]})
     from ultralytics import SAM
-    from sam_raster_job_v2 import infer
+    from sam_raster_job_v3 import infer
     started=time.perf_counter()
     points,metrics,raw,legacy=infer(SAM(str(weights)),image,box,request.parent,data.get('device','0'))
     write_json(result,{'conversion_version':metrics['version'],'instances':[{'polygon':legacy,'review_flags':['human_review_required']}]})
